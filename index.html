@@ -142,7 +142,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .col .pl,.col .ac{position:absolute;left:0;right:0;bottom:0;border-radius:4px 4px 0 0}
 .col .pl{border:1.5px dashed var(--mute);border-bottom:0;opacity:.6}
 .col .ac{background:var(--red);left:18%;right:18%}
-.col.over .ac{border-radius:0}
+
 .col.cur .pl{border-color:var(--ink);border-style:solid}
 .wls{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));gap:3px;font-size:12px;color:var(--mute);text-align:center;margin-top:4px}
 .clg{display:flex;gap:16px;font-size:13px;color:var(--mute);margin:10px 0 14px}
@@ -617,8 +617,8 @@ dialog.wrap::backdrop{background:rgba(0,0,0,.75)}
 .tsnow{display:block}
 .col.past .pl{border-style:solid;border-color:var(--ink);opacity:.45}
 .col.past.cur .pl,.col.past.pick .pl{opacity:1}
-.col .ov{position:absolute;left:18%;right:18%;border-radius:4px 4px 0 0;background:#d9a21b}
-.col .ovs{position:absolute;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;color:#b07d0c;white-space:nowrap;line-height:1}
+.col.over .ac{background:linear-gradient(to top,var(--red) 0 calc(var(--pf) - 1px),var(--card,#fff) calc(var(--pf) - 1px) calc(var(--pf) + 1px),color-mix(in srgb,var(--red) 62%,#2a0d08) calc(var(--pf) + 1px))}
+.col .ovs{position:absolute;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;color:var(--red);white-space:nowrap;line-height:1;font-variant-numeric:tabular-nums}
 @keyframes ovp{0%,100%{box-shadow:0 0 0 1.5px #b07d0c,0 0 6px rgba(217,162,27,.45)}50%{box-shadow:0 0 0 1.5px #b07d0c,0 0 14px rgba(217,162,27,.9)}}
 @media(prefers-reduced-motion:reduce){.col .ov{animation:none}}
 /* calendar selection drawn inside the tile */
@@ -1040,7 +1040,7 @@ function volSug(){const v=volCfg();if((v.pct||0)>=20)return'';const cur=Math.flo
 function diaryv(){const s=stats();const wk=Math.min(22,Math.max(1,Math.floor((pd(today)-pd(START))/6048e5)+1));
  const act=W.map((_,i)=>ITEMS.filter(e=>e.wk===i+1&&isRun(e)&&isDone(e)).reduce((a,e)=>a+akm(e),0));
  const mx=Math.max(...WEEKKM,...act,1);
- const cols=WEEKKM.map((p,i)=>{const past=add(START,i*7+6)<today,ov=act[i]>p+.05;return`<button class="col${i+1===wk?' cur':''}${past?' past':''}${ov?' over':''}${bubW===i+1?' pick':''}" data-wk="${i+1}" aria-label="Woche ${i+1}${past?', abgeschlossen':''}: ${fkm(act[i])} von ${Math.round(p)} km${ov?', '+fkm(Math.round((act[i]-p)*10)/10)+' km über Plan':''}"><div class="pl" style="height:${p/mx*100}%"></div><div class="ac" style="height:${Math.min(act[i],p)/mx*100}%"></div>${ov?`<div class="ov" style="bottom:${p/mx*100}%;height:${(act[i]-p)/mx*100}%"></div><span class="ovs" style="bottom:calc(${act[i]/mx*100}% + 2px)">+${Math.round(act[i]-p)}</span>`:''}</button>`}).join('');
+ const cols=WEEKKM.map((p,i)=>{const past=add(START,i*7+6)<today,ov=act[i]>p+.05;return`<button class="col${i+1===wk?' cur':''}${past?' past':''}${ov?' over':''}${bubW===i+1?' pick':''}" data-wk="${i+1}" aria-label="Woche ${i+1}${past?', abgeschlossen':''}: ${fkm(act[i])} von ${Math.round(p)} km${ov?', '+fkm(Math.round((act[i]-p)*10)/10)+' km über Plan':''}"><div class="pl" style="height:${p/mx*100}%"></div><div class="ac" style="height:${act[i]/mx*100}%${ov?`;--pf:${(p/act[i]*100).toFixed(2)}%`:''}"></div>${ov?`<span class="ovs" style="bottom:calc(${act[i]/mx*100}% + 3px)">+${Math.round(act[i]-p)}</span>`:''}</button>`}).join('');
  const so=ui.sort||'new';const pc=e=>{const l=LOG(e.id);return l.sec&&l.km?l.sec/l.km:1e9};const tk=e=>e.date+String((LOG(e.id).at||0)).padStart(14,'0');
  const logs=ITEMS.filter(e=>isRun(e)&&isDone(e)&&LOG(e.id)).sort((a,b)=>so==='old'?(tk(a)<tk(b)?-1:1):so==='pace'?pc(a)-pc(b):so==='dist'?LOG(b.id).km-LOG(a.id).km:(tk(a)<tk(b)?1:-1));
  const SO=[['new','Neueste zuerst'],['old','Älteste zuerst'],['pace','Schnellste Pace'],['dist','Längste Distanz']];
@@ -1053,7 +1053,7 @@ function diaryv(){const s=stats();const wk=Math.min(22,Math.max(1,Math.floor((pd
  $('diary').innerHTML=`<h2>Lauftagebuch</h2>
  <div class="tiles" style="margin-top:14px"><div class="tile"><b>${fkm(s.km)}</b><span>km gelaufen</span></div><div class="tile"><b>${s.runs}</b><span>Läufe</span></div><div class="tile"><b>${s.skm?fdur(s.sec/s.skm):'–'}</b><span>Ø Pace pro km</span></div><div class="tile"><b>${s.feel?fkm(s.feel):'–'}</b><span>Ø Gefühl (1–5)</span></div></div>${distHTML(s.km)}${trendHTML()}
  <div class="chart" aria-label="Kilometer pro Woche, geplant und gelaufen. Tippe auf eine Woche für Details.">${cols}${bubW?bubHTML(bubW,act,mx):''}</div><div class="wls">${WEEKKM.map((_,i)=>`<span>${i+1}</span>`).join('')}</div>
- <div class="clp${ui.diaLeg?' open':''}" id="diaLegW"><div class="clpi"><div class="leg2" style="display:block"><div class="phs" aria-hidden="true">${WEEKKM.map((_,i)=>`<i style="background:${PHC(i+1)}"></i>`).join('')}</div><div class="pkm" aria-label="Geplante Kilometer pro Woche">${WEEKKM.map(k=>`<span>${Math.round(k)}</span>`).join('')}</div><div class="phl">${PHS.map(([n,a,b,c])=>`<span><i style="background:${c}"></i>${n} (Wo ${a}${b>a?'–'+b:''})</span>`).join('')}</div><div class="phl"><span><i style="border:1.5px dashed var(--mute);height:10px"></i>geplante km</span><span><i style="background:var(--red);height:10px"></i>gelaufene km</span><span>Zahlenreihe: geplante km pro Woche</span><span>Tippe auf eine Woche für Details</span></div><p style="margin-top:8px">Echte Werte trägst du beim Abhaken eines Laufs ein. Ohne Eintrag zählt die geplante Distanz.</p></div></div></div>${volSug()}
+ <div class="clp${ui.diaLeg?' open':''}" id="diaLegW"><div class="clpi"><div class="leg2" style="display:block"><div class="phs" aria-hidden="true">${WEEKKM.map((_,i)=>`<i style="background:${PHC(i+1)}"></i>`).join('')}</div><div class="pkm" aria-label="Geplante Kilometer pro Woche">${WEEKKM.map(k=>`<span>${Math.round(k)}</span>`).join('')}</div><div class="phl">${PHS.map(([n,a,b,c])=>`<span><i style="background:${c}"></i>${n} (Wo ${a}${b>a?'–'+b:''})</span>`).join('')}</div><div class="phl"><span><i style="border:1.5px dashed var(--mute);height:10px"></i>geplante km</span><span><i style="background:var(--red);height:10px"></i>gelaufene km</span><span><i style="background:color-mix(in srgb,var(--red) 62%,#2a0d08);height:10px"></i>über Plan</span><span>Zahlenreihe: geplante km pro Woche</span><span>Tippe auf eine Woche für Details</span></div><p style="margin-top:8px">Echte Werte trägst du beim Abhaken eines Laufs ein. Ohne Eintrag zählt die geplante Distanz.</p></div></div></div>${volSug()}
  <div class="dsec"><label class="swt"><input type="checkbox" switch role="switch" data-sw="diaLeg" ${ui.diaLeg?'checked':''}><span class="tr"></span>Legende anzeigen</label></div>
 ${progn(today).ok?`<div class="dsec"><label class="swt"><input type="checkbox" switch role="switch" data-sw="prog" ${ui.prog?'checked':''}><span class="tr"></span>Zielzeit-Prognose anzeigen</label><div class="clp${ui.prog?' open':''}" id="progW"><div>${prognHTML()}</div></div></div>`:''}
 <div class="dsec"><label class="swt"><input type="checkbox" switch role="switch" data-sw="recs" ${ui.recs?'checked':''}><span class="tr"></span>Rekorde anzeigen</label>

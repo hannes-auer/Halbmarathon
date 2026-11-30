@@ -614,6 +614,29 @@ dialog.wrap::backdrop{background:rgba(0,0,0,.75)}
 .day.st-odone .ic.off{stroke:var(--teal)}
 .offit{margin-bottom:8px}
 .tsnow{display:block}
+.col.past .pl{border-style:solid;border-color:var(--ink);opacity:.45}
+.col.past.cur .pl,.col.past.pick .pl{opacity:1}
+.col .ov{position:absolute;left:10%;right:10%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#f2c14e,#d9a21b);box-shadow:0 0 0 1.5px #b07d0c,0 0 10px rgba(217,162,27,.7);animation:ovp 2.4s ease-in-out infinite}
+.col .ovs{position:absolute;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;color:#b07d0c;white-space:nowrap;line-height:1}
+@keyframes ovp{0%,100%{box-shadow:0 0 0 1.5px #b07d0c,0 0 6px rgba(217,162,27,.45)}50%{box-shadow:0 0 0 1.5px #b07d0c,0 0 14px rgba(217,162,27,.9)}}
+@media(prefers-reduced-motion:reduce){.col .ov{animation:none}}
+/* calendar selection drawn inside the tile */
+.day.sel{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 4.5px var(--ink)}
+/* milestone overlay */
+.msov{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(15,10,8,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:msf .3s ease-out both;cursor:pointer}
+.msov.out{animation:msfo .35s ease-in both}
+.msc{position:relative;text-align:center;color:#fff;padding:24px;max-width:320px}
+.msr{position:absolute;left:50%;top:84px;width:300px;height:300px;margin:-150px 0 0 -150px;background:repeating-conic-gradient(from 0deg,rgba(242,193,78,.38) 0 10deg,transparent 10deg 30deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%);animation:msrot 6s linear infinite,msf .6s ease-out both}
+.msi{position:relative;width:120px;height:120px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe08a,#d9a21b 60%,#a06c08);box-shadow:0 0 0 6px rgba(255,255,255,.18),0 10px 40px rgba(217,162,27,.6);animation:mspop .7s cubic-bezier(.2,1.6,.4,1) both}
+.msi svg{width:62px;height:62px;fill:none;stroke:#3b2405;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.msk{margin-top:22px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f2c14e;animation:msup .5s .25s ease-out both}
+.msn{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:36px;line-height:1.05;margin-top:6px;animation:msup .5s .35s ease-out both}
+.msm{font-size:15px;opacity:.85;margin-top:8px;animation:msup .5s .45s ease-out both}
+@keyframes msf{from{opacity:0}to{opacity:1}}@keyframes msfo{to{opacity:0}}
+@keyframes mspop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes msup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes msrot{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.msr{animation:none}.msi,.msk,.msn,.msm{animation:none}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.side{order:-1}.bibin{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.nav button,.today{padding:0 8px}.calhead h2{font-size:24px}.day{min-height:56px;padding:3px}.mk{height:12px;font-size:10px;line-height:12px}.calhead h2,.dhead h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -898,7 +921,14 @@ const got=()=>{const s=stats();return new Set(MS.filter(m=>m[3](s)).map(m=>m[0])
 // haptics: Android via vibrate, iPhone (iOS 18) via a hidden switch
 function haptic(){try{if(navigator.vibrate&&navigator.vibrate(12))return}catch(e){}try{$('hapl').click()}catch(e){}}
 let tt;function toast(t,s){const el=$('toast');el.innerHTML=t+(s?'<small>'+s+'</small>':'');el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3200)}
-function celebrate(before){const after=got();const nw=MS.filter(m=>after.has(m[0])&&!before.has(m[0]));if(nw.length)toastQ('Meilenstein: '+nw[0][2],nw.length>1?'und '+(nw.length-1)+' weitere':'Weiter so!')}
+function celebrate(before){const after=got();const nw=MS.filter(m=>after.has(m[0])&&!before.has(m[0]));if(!nw.length)return;msShow(nw)}
+let msQ=[],msOn=false;
+function msShow(list){msQ.push(...list);if(!msOn)msNext()}
+function msNext(){const m=msQ.shift();if(!m){msOn=false;return}msOn=true;const o=document.createElement('div');o.className='msov';o.setAttribute('role','alert');
+ o.innerHTML=`<div class="msc"><div class="msr" aria-hidden="true"></div><div class="msi"><svg aria-hidden="true"><use href="#${MSI[m[0]]||'i-trophy'}"/></svg></div><div class="msk">Meilenstein erreicht</div><div class="msn">${m[2]}</div><div class="msm">${msQ.length?'und '+msQ.length+' weitere…':'Weiter so!'}</div></div>`;
+ document.body.appendChild(o);try{vib();setTimeout(vib,180)}catch(e){}
+ setTimeout(()=>{const r=o.querySelector('.msi').getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,110,300)},350);
+ let done=false;const close=()=>{if(done)return;done=true;o.classList.add('out');setTimeout(()=>{o.remove();msNext()},340)};o.addEventListener('click',close);setTimeout(close,3200)}
 function calc(){let due=0,got=0,tot=0,gt=0,km=0,kmDue=0,longest=0,opt=0;
  for(const e of ITEMS){const w=T[e.type][2];if(w<0)continue;const d=isDone(e);
   if(d&&isRun(e)){const k=akm(e);km+=k;longest=Math.max(longest,k)}
@@ -1009,7 +1039,7 @@ function volSug(){const v=volCfg();if((v.pct||0)>=20)return'';const cur=Math.flo
 function diaryv(){const s=stats();const wk=Math.min(22,Math.max(1,Math.floor((pd(today)-pd(START))/6048e5)+1));
  const act=W.map((_,i)=>ITEMS.filter(e=>e.wk===i+1&&isRun(e)&&isDone(e)).reduce((a,e)=>a+akm(e),0));
  const mx=Math.max(...WEEKKM,...act,1);
- const cols=WEEKKM.map((p,i)=>`<button class="col${i+1===wk?' cur':''}${bubW===i+1?' pick':''}" data-wk="${i+1}" aria-label="Woche ${i+1}: ${fkm(act[i])} von ${Math.round(p)} km"><div class="pl" style="height:${p/mx*100}%"></div><div class="ac" style="height:${act[i]/mx*100}%"></div></button>`).join('');
+ const cols=WEEKKM.map((p,i)=>{const past=add(START,i*7+6)<today,ov=act[i]>p+.05;return`<button class="col${i+1===wk?' cur':''}${past?' past':''}${ov?' over':''}${bubW===i+1?' pick':''}" data-wk="${i+1}" aria-label="Woche ${i+1}${past?', abgeschlossen':''}: ${fkm(act[i])} von ${Math.round(p)} km${ov?', '+fkm(Math.round((act[i]-p)*10)/10)+' km über Plan':''}"><div class="pl" style="height:${p/mx*100}%"></div><div class="ac" style="height:${Math.min(act[i],p)/mx*100}%"></div>${ov?`<div class="ov" style="bottom:${p/mx*100}%;height:${(act[i]-p)/mx*100}%"></div><span class="ovs" style="bottom:calc(${act[i]/mx*100}% + 2px)">+${Math.round(act[i]-p)}</span>`:''}</button>`}).join('');
  const so=ui.sort||'new';const pc=e=>{const l=LOG(e.id);return l.sec&&l.km?l.sec/l.km:1e9};const tk=e=>e.date+String((LOG(e.id).at||0)).padStart(14,'0');
  const logs=ITEMS.filter(e=>isRun(e)&&isDone(e)&&LOG(e.id)).sort((a,b)=>so==='old'?(tk(a)<tk(b)?-1:1):so==='pace'?pc(a)-pc(b):so==='dist'?LOG(b.id).km-LOG(a.id).km:(tk(a)<tk(b)?1:-1));
  const SO=[['new','Neueste zuerst'],['old','Älteste zuerst'],['pace','Schnellste Pace'],['dist','Längste Distanz']];

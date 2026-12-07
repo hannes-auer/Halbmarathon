@@ -1035,6 +1035,23 @@ dialog.wrap{background:#1d2d7c}
  .pn .day.st-miss{background:transparent}
  .pn .day.st-exam{background:repeating-linear-gradient(135deg,var(--paper) 0 5px,rgba(255,74,80,.35) 5px 10px)}
 }
+/* v56: today = outlined tile (not a filled number box); selected = navy frame */
+.pn .day.now .d{background:none!important;color:inherit!important;padding:0!important}
+.pn .day.now:not(.st-done):not(.st-race):not(.st-dshort) .d{color:var(--red)!important}
+.pn .day.now{box-shadow:inset 0 0 0 3px var(--red)!important}
+.pn .day.now.sel{box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 5px var(--navy)!important}
+.pn .day.st-done.now,.pn .day.st-race.now,.pn .day.st-dshort.now{box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 5px var(--paper)!important}
+.pn .day.st-done.now.sel,.pn .day.st-dshort.now.sel{box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 5px var(--paper)!important}
+.pn .day.now{padding-left:8px;padding-top:6px}
+/* v56: coming weeks in the diary chart: clearly visible dashed plan bars */
+.col .pl{opacity:1!important;border:0!important;background:
+ linear-gradient(var(--navy) 50%,transparent 0) 0 0/2px 6px repeat-y,
+ linear-gradient(var(--navy) 50%,transparent 0) 100% 0/2px 6px repeat-y,
+ linear-gradient(90deg,var(--navy) 50%,transparent 0) 0 0/6px 2px repeat-x,
+ var(--wash)!important}
+.col.past .pl{background:none!important;box-shadow:inset 0 0 0 2px var(--navy);opacity:.45!important}
+.col.past.cur .pl,.col.past.pick .pl{opacity:1!important}
+.col.cur .pl,.col.pick .pl{background:var(--wash)!important;box-shadow:inset 0 0 0 2px var(--navy)}
 </style>
 </head>
 <body><div class="sbar" aria-hidden="true"></div>
@@ -1422,7 +1439,8 @@ function weekv(){const e0=selWk()?{wk:selWk()}:null;if(!e0){$('week').innerHTML=
  const goal=WEEKKM[n-1];
  $('week').innerHTML=`<h3>Woche ${n} von 22${LIGHT.includes(n)&&n<21?' · leichte Woche':''}</h3><div class="meta">${PH(n)} · ${Math.round(kmDone)} von ${Math.round(goal)} km</div><div class="kmbar"><i style="width:${Math.min(100,kmDone/goal*100)}%"></i></div>${rows}`}
 const REGURL='https://atoshalbmarathon.tsg78-hd.de/ihre-anmeldung/';
-function regv(){const r=state.done.anmeldung&&state.done.anmeldung.v;$('reg').hidden=today>=RACE;
+const REGFROM='2027-01-20';
+function regv(){const r=state.done.anmeldung&&state.done.anmeldung.v;$('reg').hidden=today<REGFROM||today>=RACE;
  $('reg').innerHTML=r?'<span class="ok">✓ Für den Lauf angemeldet <button data-reg>Rückgängig</button></span>'
  :'<span class="grp"><a href="'+REGURL+'" target="_blank" rel="noopener">Zur Anmeldung</a><button data-reg>Bin angemeldet</button></span>'}
 function logLine(e){const l=LOG(e.id);if(!l)return`<button class="lg" data-log="${e.id}">+ Echte Werte eintragen</button>`;

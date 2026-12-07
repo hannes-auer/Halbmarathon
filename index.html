@@ -2023,7 +2023,8 @@ const tSnow=(()=>{const h1=document.querySelector('.bib h1');if(!h1)return{draw(
  try{document.fonts.ready.then(layout);document.fonts.addEventListener('loadingdone',()=>layout())}catch(e){}setTimeout(layout,300);setTimeout(layout,2000);return{draw,layout}})();
 {let acc=0,last=performance.now();const gs=document.querySelector('svg.gate');const tick=()=>{const n=performance.now();if(!document.hidden)acc+=(n-last)/1000;last=n;const sn=1-Math.exp(-acc/80);gs.style.setProperty('--sn',sn.toFixed(3));tSnow.draw(sn)};setInterval(tick,1500);document.addEventListener('visibilitychange',()=>{last=performance.now()});setTimeout(tick,50)}
 let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(dayLock,200)});
-function renderSel(){applyVol();applyMoves();cal();calLegv();dayLock();weekv();tipv();recapv()}
+function railDay(){const b=document.querySelector('#railnav [data-go="p-tag"]');if(!b)return;const d=pd(sel);const t=sel===today?'Heute':DOWS[(d.getDay()+6)%7]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.';const n=[...b.childNodes].find(x=>x.nodeType===3);if(n)n.textContent=t;else b.append(t);b.setAttribute('aria-label','Tagesübersicht: '+(sel===today?'heute':fmt(sel)))}
+function renderSel(){applyVol();applyMoves();cal();calLegv();dayLock();weekv();tipv();recapv();railDay()}
 const padb=document.createElement('div');padb.setAttribute('aria-hidden','true');document.body.appendChild(padb);let padH=0;
 const docH=()=>document.documentElement.scrollHeight;
 addEventListener('scroll',()=>{if(!padH)return;const spare=docH()-(scrollY+innerHeight);if(spare>0){padH=Math.max(0,padH-spare);padb.style.height=padH+'px'}},{passive:true});
@@ -2032,6 +2033,7 @@ const HZ=$('hz'),PNS=[...document.querySelectorAll('.pn')];
 const hzNarrow=()=>HZ.clientWidth<720;
 function goPanel(id,instant){const p=$(id);if(!p)return;HZ.scrollTo({left:p.offsetLeft-HZ.offsetLeft*0,behavior:instant||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 $('railnav').innerHTML=PNS.map((p,i)=>`<button type="button" data-go="${p.id}"><em>${String(i+1).padStart(2,'0')}</em>${p.dataset.lbl}</button>`).join('');
+railDay();
 $('railnav').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)goPanel(b.dataset.go)});
 const pnIO=new IntersectionObserver(es=>{let best=null;const L=HZ.getBoundingClientRect().left;for(const p of PNS){const d=Math.abs(p.getBoundingClientRect().left-L);if(!best||d<best[1])best=[p,d]}
  document.querySelectorAll('#railnav [data-go]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===best[0].id)));ui.pn=best[0].id;try{saveUi()}catch(e){}},{root:HZ,threshold:[0,.25,.5,.75,1]});
@@ -2047,8 +2049,8 @@ function selectDay(s,el){const kind=el&&el.closest('#cal')?'.day':el&&el.classLi
  if(kind){const n=document.querySelector(`${kind}[data-d="${s}"]`);if(n){let dy=n.getBoundingClientRect().top-y0;
   const st0=(n.closest('.pn')||{scrollTop:scrollY}).scrollTop;if(dy<-1&&st0+dy<0&&dc.compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING){dc.style.minHeight=(dc.offsetHeight-(st0+dy))+'px';dy=n.getBoundingClientRect().top-y0}
   if(Math.abs(dy)>1){const sc=n.closest('.pn');if(sc)sc.scrollTop+=dy;else window.scrollBy(0,dy)}}}
- if(kind==='.day'&&hzNarrow())setTimeout(()=>goPanel('p-tag'),160)}
-function render(){applyVol();applyMoves();head();regv();racecardv();cal();calLegv();dayLock();weekv();tipv();recapv();diaryv();badgesv()}
+}
+function render(){applyVol();applyMoves();head();regv();racecardv();cal();calLegv();dayLock();weekv();tipv();recapv();diaryv();badgesv();railDay()}
 function cache(){try{localStorage.setItem('hm27',JSON.stringify(state))}catch(e){}}
 let tmr;function save(){cache();clearTimeout(tmr);tmr=setTimeout(sync,800)}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-reg]')){const c=state.done.anmeldung;const before=got();state.done.anmeldung={v:c&&c.v?0:1,t:Date.now()};save();render();if(!(c&&c.v)){haptic();celebrate(before)}return}

@@ -942,7 +942,15 @@ button,a,label,summary,.day,[role=button]{touch-action:manipulation}
 .freeday.isoff{border:0;padding:0}
 .strt{padding:14px 16px 16px}
 .strt .strb{margin-top:14px}
-.wrow.tdy{padding-inline:0!important;box-shadow:-8px 0 0 var(--wash),8px 0 0 var(--wash)}
+/* week list: same geometry as the calendar - today red frame, selected navy frame */
+.wrow{padding-inline:10px!important;position:relative}
+.wrow.tdy,.wrow.sel{background:none!important;border-top-color:transparent!important}
+.wrow.tdy+.wrow,.wrow.sel+.wrow{border-top-color:transparent!important}
+.wrow.tdy{box-shadow:inset 0 0 0 2px var(--red)!important}
+.wrow.sel{box-shadow:inset 0 0 0 2px var(--navy)!important}
+.wrow.tdy.sel{box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 4px var(--navy)!important}
+.wrow.tdy .wd{color:var(--red)!important}
+.wrow.sel:not(.tdy) .wd{color:var(--navy)!important}
 .tip b{font-family:var(--F)!important;font-stretch:58%;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:16px;margin-bottom:4px}
 @media (prefers-color-scheme:dark){.tip,.mwarn,.exh{background:transparent!important;border:2px solid var(--red)!important}}
 .bdg.got .md{box-shadow:none!important}
@@ -1058,6 +1066,12 @@ dialog.wrap{background:#1d2d7c}
  .gate .bg1{fill:rgba(29,45,124,.07)}.gate .bg2{fill:rgba(29,45,124,.1)}
  .bib .gate{background:linear-gradient(180deg,rgba(214,226,246,0) 0%,rgba(222,232,248,.45) 35%,rgba(214,226,246,.6) 100%)}
 }
+/* v59: week bubble in the retro language */
+.bub{background:var(--navy)!important;color:var(--onnavy)!important;box-shadow:3px 3px 0 var(--red)!important;border-radius:0!important}
+.bub::after{border-top-color:var(--navy)!important}
+.bub b{font-family:var(--F);font-stretch:58%;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:16px;margin-bottom:2px}
+.bub .iv{border-radius:0!important;background:none!important;border:1.5px solid currentColor;color:inherit!important;padding:0 6px!important}
+.bub .iv.hi{background:var(--red)!important;border-color:var(--red);color:#fff!important}
 </style>
 </head>
 <body><div class="sbar" aria-hidden="true"></div>
@@ -1455,7 +1469,12 @@ let ui={calLeg:false,diaLeg:false,runs:false};try{Object.assign(ui,JSON.parse(lo
 const saveUi=()=>{try{localStorage.setItem('hm27ui',JSON.stringify(ui))}catch(e){}};
 function calLegv(){$('calLegW').classList.toggle('open',!!ui.calLeg);$('calSw').checked=!!ui.calLeg}
 $('calSw').addEventListener('change',()=>{ui.calLeg=$('calSw').checked;saveUi();calLegv()});
-document.addEventListener('click',ev=>{if(bubW&&!ev.target.closest('.chart')){bubW=0;diaryv()}});
+document.addEventListener('click',ev=>{if(bubW&&!ev.target.closest('.chart')){bubW=0;bubUpd()}});
+// nur die Sprechblase austauschen statt das ganze Tagebuch neu zu bauen (sonst springt der Bildschirm)
+function bubUpd(){const ch=document.querySelector('#diary .chart');if(!ch){diaryv();return}
+ ch.querySelectorAll('.bub').forEach(x=>x.remove());ch.querySelectorAll('.col').forEach(c=>c.classList.toggle('pick',+c.dataset.wk===bubW));
+ if(!bubW)return;const act=WEEKKM.map((_,i)=>ITEMS.filter(e=>e.wk===i+1&&isRun(e)&&isDone(e)).reduce((a,e)=>a+akm(e),0));
+ ch.insertAdjacentHTML('beforeend',bubHTML(bubW,act,0))}
 // ---------- v20: diary helpers ----------
 const PHS=[['Grundlage',1,5,'#e2a597'],['Ski',6,7,'#7bb8ea'],['Aufbau',8,11,'#d9774f'],['Spezifisch',12,19,'#b23a26'],['Taper',20,22,'#d9a21b']];
 const PHC=n=>PHS.find(x=>n>=x[1]&&n<=x[2])[3];
@@ -1504,7 +1523,7 @@ ${progn(today).ok?`<div class="dsec"><label class="swt"><input type="checkbox" s
 <div class="dsec"><button class="tog" data-ui="runs" aria-expanded="${ui.runs}">${ui.runs?'Läufe ausblenden':'Einzelne Läufe ('+logs.length+')'}</button>
 <div class="clp${ui.runs?' open':''}" id="runsW"><div class="clpi">${logs.length?`${sortbar}<ul class="rl">${runs}</ul>`:'<p class="empty2" style="margin-top:12px">Noch keine Einträge. Hak einen Lauf ab und trag Distanz, Zeit und Gefühl ein.</p>'}</div></div></div>`;$('diary').dataset.n=logs.length}
 $('diary').addEventListener('change',ev=>{const x=ev.target.closest('[data-sw]');if(!x)return;ui[x.dataset.sw]=x.checked;saveUi();$({recs:'recsW',prog:'progW'}[x.dataset.sw]||'diaLegW').classList.toggle('open',x.checked)});
-$('diary').addEventListener('click',ev=>{const cw=ev.target.closest('[data-wk]');if(cw){const n=+cw.dataset.wk;bubW=bubW===n?0:n;diaryv();ev.stopPropagation();return}
+$('diary').addEventListener('click',ev=>{const cw=ev.target.closest('[data-wk]');if(cw){const n=+cw.dataset.wk;bubW=bubW===n?0:n;bubUpd();ev.stopPropagation();return}
  const vp=ev.target.closest('[data-volp]');if(vp){const prev=state.done.vol;state.done.vol={v:1,t:Date.now(),pct:+vp.dataset.volp,from:+vp.dataset.volfrom};save();render();vib();snack(+vp.dataset.volp?'Umfang +'+vp.dataset.volp+' % ab Woche '+vp.dataset.volfrom:'Umfang wie geplant',()=>{state.done.vol=prev||{v:0,t:Date.now()};save();render()});return}
  const vn=ev.target.closest('[data-volno]');if(vn){ui.volNo=+vn.dataset.volno;saveUi();diaryv();return}
  const vt=ev.target.closest('[data-vol]');if(vt){ui.volOpen=!ui.volOpen;saveUi();$('volW').classList.toggle('open',ui.volOpen);vt.setAttribute('aria-expanded',ui.volOpen);return}

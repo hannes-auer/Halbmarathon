@@ -948,7 +948,7 @@ button,a,label,summary,.day,[role=button]{touch-action:manipulation}
 .wrow.tdy+.wrow,.wrow.sel+.wrow{border-top-color:transparent!important}
 .wrow.tdy{box-shadow:inset 0 0 0 2px var(--red)!important}
 .wrow.sel{box-shadow:inset 0 0 0 2px var(--navy)!important}
-.wrow.tdy.sel{box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 4px var(--navy)!important}
+.wrow.tdy.sel{box-shadow:inset 0 0 0 2px var(--red)!important}
 .wrow.tdy .wd{color:var(--red)!important}
 .wrow.sel:not(.tdy) .wd{color:var(--navy)!important}
 .tip b{font-family:var(--F)!important;font-stretch:58%;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:16px;margin-bottom:4px}
@@ -1047,7 +1047,7 @@ dialog.wrap{background:#1d2d7c}
 .pn .day.now .d{background:none!important;color:inherit!important;padding:0!important}
 .pn .day.now:not(.st-done):not(.st-race):not(.st-dshort) .d{color:var(--red)!important}
 .pn .day.now{box-shadow:inset 0 0 0 3px var(--red)!important}
-.pn .day.now.sel{box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 5px var(--navy)!important}
+.pn .day.now.sel{box-shadow:inset 0 0 0 3px var(--red)!important}
 .pn .day.st-done.now,.pn .day.st-race.now,.pn .day.st-dshort.now{box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 5px var(--paper)!important}
 .pn .day.st-done.now.sel,.pn .day.st-dshort.now.sel{box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 5px var(--paper)!important}
 .pn .day.now{padding-left:8px;padding-top:6px}
@@ -1072,6 +1072,59 @@ dialog.wrap{background:#1d2d7c}
 .bub b{font-family:var(--F);font-stretch:58%;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:16px;margin-bottom:2px}
 .bub .iv{border-radius:0!important;background:none!important;border:1.5px solid currentColor;color:inherit!important;padding:0 6px!important}
 .bub .iv.hi{background:var(--red)!important;border-color:var(--red);color:#fff!important}
+/* v60: hairline between finished (filled) calendar days */
+.pn .day.st-done:not(.now),.pn .day.st-dshort:not(.now){box-shadow:inset 0 0 0 1px var(--paper)}
+.pn .day.st-done.sel:not(.now),.pn .day.st-dshort.sel:not(.now){box-shadow:inset 0 0 0 3px var(--paper)!important}
+/* v60: pace trend modes */
+.trend .trm{margin:4px 0 10px}
+.trdw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 10px}
+.trdw button{min-height:34px;border:1.5px solid var(--navy);background:var(--paper);color:var(--navy);font-family:var(--F);font-stretch:58%;font-weight:700;text-transform:uppercase;font-size:14px;cursor:pointer;padding:0}
+.trdw button[aria-pressed=true]{background:var(--navy);color:var(--onnavy)}
+.trdw button:disabled{opacity:.3;cursor:default}
+.trend .tdelta{display:block;width:fit-content}
+.trend .trn{font-size:13px!important;margin:0 0 6px!important}
+.tdot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--paper);border:2px solid var(--teal);border-radius:50%!important;box-sizing:border-box}
+.tdot.last{background:var(--teal)}
+.trend .tw{margin-top:6px}
+/* v60: weekly report */
+.bub{z-index:6;pointer-events:auto!important}
+.bubrep{display:block;margin-top:8px;background:none;border:0;border-top:1px solid currentColor;padding:6px 0 0;width:100%;text-align:left;color:inherit;font-family:var(--F);font-stretch:58%;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:14px;cursor:pointer}
+.recap .dbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.recap .dbtns .xbtn{margin:0}
+#repdlg .dlg{max-height:min(92dvh,900px);overflow:auto}
+.rephd{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px;text-align:center;padding-bottom:10px;border-bottom:2px solid var(--navy);margin-bottom:14px}
+.rephd h2{margin:2px 0 0;font-size:34px}
+.rephd p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.repk{font-family:var(--F);font-stretch:58%;font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:13px;color:var(--red)}
+.repnav{width:44px;height:44px;border:2px solid var(--navy);background:var(--paper);color:var(--navy);font-size:26px;line-height:1;cursor:pointer;box-shadow:var(--hard)}
+.repnav:disabled{opacity:.25;box-shadow:none;cursor:default}
+.rtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rt{border:2px solid var(--navy);padding:10px 10px 9px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.rt .rl2{font-family:var(--F);font-stretch:58%;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:var(--red)}
+.rt b{font-family:var(--F);font-stretch:54%;font-weight:700;font-size:30px;line-height:1.05;color:var(--navy)}
+.rt b small{font-size:16px}
+.rt .rs{font-size:12.5px;line-height:1.4;color:var(--mute)}
+.rt i{font-style:normal;font-weight:600}.rt i.up{color:var(--navy)}.rt i.dn{color:var(--red)}.rt i.eq{color:var(--mute)}
+.rbars{display:flex;align-items:flex-end;gap:8px;height:96px;margin:18px 0 0;border-bottom:2px solid var(--navy);padding:0 2px}
+.rb{flex:1;position:relative;height:100%}
+.rb .rbp{position:absolute;left:0;right:0;bottom:0;box-shadow:inset 0 0 0 1.5px var(--navy);opacity:.4}
+.rb .rba{position:absolute;left:22%;right:22%;bottom:0;background:var(--navy)}
+.rb.on .rba{background:var(--red)}.rb.on .rbp{opacity:1}
+.rb span{position:absolute;top:100%;left:0;right:0;text-align:center;font-size:11px;margin-top:4px;color:var(--mute)}
+.rb.on span{color:var(--red);font-weight:700}
+.rbl{font-size:12px;color:var(--mute);margin:0!important;padding-top:28px;display:flex;gap:14px;align-items:center}
+.rbl i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+.rbl .k1{background:var(--navy)}.rbl .k2{box-shadow:inset 0 0 0 1.5px var(--navy);opacity:.6}
+#repbody h3{margin:20px 0 8px;font-size:20px}
+#repbody ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+#repbody li{position:relative;padding-left:24px;font-size:15px;line-height:1.45}
+#repbody li::before{position:absolute;left:0;top:0;font-weight:700;font-family:var(--F)}
+.rgood li::before{content:"✓";color:var(--navy)}
+.rbad li::before{content:"!";color:var(--red);left:5px!important}
+.rtips li::before{content:"→";color:var(--red)}
+.rnx{margin-top:16px;border:2px solid var(--navy);background:var(--wash);padding:10px 12px;font-size:14px}
+.rnx b{display:block;font-family:var(--F);font-stretch:58%;text-transform:uppercase;letter-spacing:.04em;font-size:16px;color:var(--navy)}
+#repdlg .row{margin-top:18px}
 </style>
 </head>
 <body><div class="sbar" aria-hidden="true"></div>
@@ -1202,6 +1255,11 @@ dialog.wrap{background:#1d2d7c}
 <label>Oder ein anderes Datum<input type="date" id="mdate"></label>
 <p class="mwarn" id="mwarn"></p>
 <div class="row"><button class="b pri" type="button" id="mok">Verschieben</button><button class="b" type="button" id="mreset">Ursprünglicher Termin</button><button class="b" type="button" id="mcancel">Abbrechen</button></div>
+</form></dialog>
+<dialog id="repdlg" class="repd"><form class="dlg" method="dialog">
+<div class="rephd"><button type="button" class="repnav" id="repprev" aria-label="Vorherige Woche">‹</button><div><span class="repk">Wochenbericht</span><h2 id="reph">Woche</h2><p id="repsub"></p></div><button type="button" class="repnav" id="repnext" aria-label="Nächste Woche">›</button></div>
+<div id="repbody"></div>
+<div class="row"><button class="b pri" type="button" id="repok">Weiter geht’s</button></div>
 </form></dialog>
 <dialog id="swdlg"><form class="dlg" id="swform">
 <h2>Dehntag tauschen</h2><p id="swp"></p>
@@ -1486,7 +1544,7 @@ function intens(n){const its=ITEMS.filter(e=>e.wk===n);if(n===6||n===7)return['l
 function bubHTML(n,act,mx){const i=n-1;const its=ITEMS.filter(e=>e.wk===n);const req=its.filter(e=>checkable(e)&&e.type!=='opt');const dn=req.filter(isDone).length;
  const fs=its.filter(e=>isRun(e)&&isDone(e)).map(e=>LOG(e.id)).filter(l=>l&&l.feel).map(l=>l.feel);const [c,t,why]=intens(n);
  const W=document.querySelector('#diary .chart')?.clientWidth||300;const bw=Math.min(240,W-8);const cx=(i+.5)/22*W;const L=Math.min(Math.max(cx,bw/2+4),W-bw/2-4);
- return`<div class="bub" style="width:${bw}px;min-width:0;left:${L.toFixed(1)}px;--ax:${(bw/2+cx-L).toFixed(1)}px"><b>Woche ${n} · ${PH(n)}</b>Geplant: ${Math.round(WEEKKM[i])} km · gelaufen: ${fkm(act[i])} km<br>Einheiten erledigt: ${dn} von ${req.length}${fs.length?'<br>Ø Gefühl: '+fkm(fs.reduce((a,b)=>a+b,0)/fs.length):''}<br><span class="iv ${c}">Intensität ${t}</span>${why?' <span style="opacity:.8">'+why+'</span>':''}</div>`}
+ return`<div class="bub" style="width:${bw}px;min-width:0;left:${L.toFixed(1)}px;--ax:${(bw/2+cx-L).toFixed(1)}px"><b>Woche ${n} · ${PH(n)}</b>Geplant: ${Math.round(WEEKKM[i])} km · gelaufen: ${fkm(act[i])} km<br>Einheiten erledigt: ${dn} von ${req.length}${fs.length?'<br>Ø Gefühl: '+fkm(fs.reduce((a,b)=>a+b,0)/fs.length):''}<br><span class="iv ${c}">Intensität ${t}</span>${why?' <span style="opacity:.8">'+why+'</span>':''}${n<=lastRepWk()?`<button type="button" class="bubrep" data-rep="${n}">Wochenbericht ›</button>`:''}</div>`}
 function volHTML(){const v=volCfg();const nw=Math.min(22,Math.max(2,Math.floor(Math.round((pd(today)-pd(START))/864e5)/7)+2));
  return`<div class="vol"><p>Erhöht die Distanzen deiner lockeren, optionalen und langen Läufe. Club und Renntag bleiben gleich, der lange Lauf geht höchstens bis 22 km. ${v.pct?'Aktuell: +'+v.pct+' % ab Woche '+v.from+'.':'Aktuell: wie geplant.'}</p>
  <div class="sortr" role="group" aria-label="Wochenumfang">${[[0,'Wie geplant'],[10,'+10 %'],[20,'+20 %']].map(([p,t])=>`<button data-volp="${p}" data-volfrom="${nw}" aria-pressed="${(v.pct||0)===p}">${t}</button>`).join('')}</div>
@@ -1523,7 +1581,8 @@ ${progn(today).ok?`<div class="dsec"><label class="swt"><input type="checkbox" s
 <div class="dsec"><button class="tog" data-ui="runs" aria-expanded="${ui.runs}">${ui.runs?'Läufe ausblenden':'Einzelne Läufe ('+logs.length+')'}</button>
 <div class="clp${ui.runs?' open':''}" id="runsW"><div class="clpi">${logs.length?`${sortbar}<ul class="rl">${runs}</ul>`:'<p class="empty2" style="margin-top:12px">Noch keine Einträge. Hak einen Lauf ab und trag Distanz, Zeit und Gefühl ein.</p>'}</div></div></div>`;$('diary').dataset.n=logs.length}
 $('diary').addEventListener('change',ev=>{const x=ev.target.closest('[data-sw]');if(!x)return;ui[x.dataset.sw]=x.checked;saveUi();$({recs:'recsW',prog:'progW'}[x.dataset.sw]||'diaLegW').classList.toggle('open',x.checked)});
-$('diary').addEventListener('click',ev=>{const cw=ev.target.closest('[data-wk]');if(cw){const n=+cw.dataset.wk;bubW=bubW===n?0:n;bubUpd();ev.stopPropagation();return}
+$('diary').addEventListener('click',ev=>{const tm=ev.target.closest('[data-trm],[data-trd]');if(tm){if(tm.dataset.trm)ui.trm=tm.dataset.trm;else ui.trd=+tm.dataset.trd;saveUi();const pn=$('p-log'),st=pn.scrollTop,t=$('diary').querySelector('.trend');if(t)t.outerHTML=trendHTML();pn.scrollTop=st;requestAnimationFrame(()=>{pn.scrollTop=st});return}
+ const cw=ev.target.closest('[data-wk]');if(cw){const n=+cw.dataset.wk;bubW=bubW===n?0:n;bubUpd();ev.stopPropagation();return}
  const vp=ev.target.closest('[data-volp]');if(vp){const prev=state.done.vol;state.done.vol={v:1,t:Date.now(),pct:+vp.dataset.volp,from:+vp.dataset.volfrom};save();render();vib();snack(+vp.dataset.volp?'Umfang +'+vp.dataset.volp+' % ab Woche '+vp.dataset.volfrom:'Umfang wie geplant',()=>{state.done.vol=prev||{v:0,t:Date.now()};save();render()});return}
  const vn=ev.target.closest('[data-volno]');if(vn){ui.volNo=+vn.dataset.volno;saveUi();diaryv();return}
  const vt=ev.target.closest('[data-vol]');if(vt){ui.volOpen=!ui.volOpen;saveUi();$('volW').classList.toggle('open',ui.volOpen);vt.setAttribute('aria-expanded',ui.volOpen);return}
@@ -1751,8 +1810,97 @@ function recapv(){const el=$('recap');const dw=pd(today).getDay();let n=null;
  el.hidden=false;el.innerHTML=`<h2>${all?'Woche '+n+' geschafft!':'Rückblick Woche '+n}</h2><p class="sub2" style="margin-bottom:0">${PH(n)}${all?' · alle Einheiten erledigt':' · '+done+' von '+req.length+' Einheiten erledigt'}</p>
  <div class="rg"><div><b>${fkm(rk)}</b><span>km von ${Math.round(WEEKKM[n-1])}</span></div><div><b>${diff===''?'–':(diff>=0?'+':'−')+fkm(Math.abs(diff))}</b><span>km zur Vorwoche</span></div><div><b>${fe?fkm(fe):'–'}</b><span>Ø Gefühl</span></div></div>
  ${nxt?`<div class="nx"><b>Nächste Woche (${nxt}):</b> ${PH(nxt)}, ca. ${Math.round(WEEKKM[nxt-1])} km${nl?', langer Lauf: '+nl.text:''}.</div>`:'<div class="nx"><b>Das war die Race Week.</b> Glückwunsch zu allem, was du geschafft hast!</div>'}
- <button class="xbtn" id="recapX">Ausblenden</button>`;
+ <div class="dbtns"><button class="dbtn" data-rep="${n}">Wochenbericht ansehen</button><button class="xbtn" id="recapX">Ausblenden</button></div>`;
  $('recapX').onclick=()=>{ui.recapHidden=n;saveUi();recapv()}}
+// ---------- v60: Wochenbericht ----------
+const DOWL=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+const EASY=['run','long','opt'];
+const curWk=()=>Math.floor(Math.round((pd(today)-pd(START))/864e5)/7)+1;
+function wkData(n){const its=ITEMS.filter(e=>e.wk===n);const req=its.filter(e=>checkable(e)&&e.type!=='opt');
+ const runs=its.filter(e=>isRun(e)&&isDone(e));let s=0,k=0,nt=0;const fs=[];
+ for(const e of runs){const l=LOG(e.id);if(l&&l.feel)fs.push(l.feel);if(EASY.includes(e.type)){if(l&&l.sec&&l.km){s+=l.sec;k+=l.km}else nt++}}
+ const lg=its.find(e=>e.type==='long');const gym=its.filter(e=>e.type==='gym');const m=add(START,(n-1)*7);
+ const offs=[0,1,2,3,4,5,6].map(i=>add(m,i)).filter(isOff);
+ return{n,m,req,dn:req.filter(isDone).length,miss:req.filter(e=>!isDone(e)),km:runs.reduce((a,e)=>a+akm(e),0),plan:WEEKKM[n-1],pace:k?s/k:0,nt,
+  feel:fs.length?fs.reduce((a,b)=>a+b,0)/fs.length:0,lg,lgKm:lg&&isDone(lg)?akm(lg):0,gym:gym.length,gymDn:gym.filter(isDone).length,offs:offs.length,offDn:offs.filter(offDone).length,
+  opt:runs.filter(e=>e.type==='opt').length,notes:runs.map(e=>(LOG(e.id)||{}).note||'').join(' '),any:its.some(isDone)}}
+const pctS=(a,b)=>Math.abs((a-b)/b*100).toFixed(0)+' %';
+function cmp(a,b,unit,lowerBetter){if(!b||!a)return'';const d=a-b;if(Math.abs(d)<(lowerBetter?1:.05))return'<i class="eq">= gleich</i>';
+ const good=lowerBetter?d<0:d>0;const txt=lowerBetter?pctS(a,b)+(d<0?' schneller':' langsamer'):(d>0?'+':'−')+fkm(Math.abs(d))+unit;
+ return`<i class="${good?'up':'dn'}">${good?'▲':'▼'} ${txt}</i>`}
+function repHTML(n){const w=wkData(n),p=n>1?wkData(n-1):null;
+ const prevs=[];for(let i=1;i<n;i++){const x=wkData(i);if(x.any)prevs.push(x)}
+ const avg=f=>{const v=prevs.map(f).filter(x=>x>0);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0};
+ const aKm=avg(x=>x.km),aPace=avg(x=>x.pace),aFeel=avg(x=>x.feel);
+ const tile=(lbl,val,sub)=>`<div class="rt"><span class="rl2">${lbl}</span><b>${val}</b><span class="rs">${sub}</span></div>`;
+ const pct=w.req.length?Math.round(w.dn/w.req.length*100):0;
+ const tiles=[
+  tile('Kilometer',fkm(w.km)+' km',`von ${Math.round(w.plan)} geplant<br>${p?'Vorwoche '+cmp(w.km,p.km,' km'):''}${aKm?'<br>Ø bisher '+fkm(aKm)+' km':''}`),
+  tile('Einheiten',w.dn+'/'+w.req.length,`${pct} % geschafft${p&&p.req.length?'<br>Vorwoche '+p.dn+'/'+p.req.length:''}`),
+  tile('Ø Pace locker',w.pace?fdur(w.pace)+'/km':'–',w.pace?`${p&&p.pace?'Vorwoche '+cmp(w.pace,p.pace,'',true):''}${aPace?'<br>Ø bisher '+fdur(aPace)+'/km':''}`:'keine Zeiten eingetragen'),
+  tile('Langer Lauf',w.lg?(w.lgKm?fkm(w.lgKm)+' km':'verpasst'):'–',w.lg?`geplant ${w.lg.km} km${p&&p.lgKm?'<br>Vorwoche '+fkm(p.lgKm)+' km':''}`:'diese Woche keiner'),
+  tile('Ø Gefühl',w.feel?fkm(w.feel)+'<small> / 5</small>':'–',w.feel?`${p&&p.feel?'Vorwoche '+cmp(w.feel,p.feel,''):''}${aFeel?'<br>Ø bisher '+fkm(aFeel):''}`:'nicht eingetragen'),
+  tile('Kraft & Dehnen',w.gymDn+'/'+w.gym,`Gym-Einheiten${w.offs?'<br>'+w.offDn+' von '+w.offs+' Off-Tagen gedehnt':''}`)].join('');
+ // km der letzten Wochen
+ const from=Math.max(1,n-5),bars=[];let mx=1;for(let i=from;i<=n;i++){const x=wkData(i);bars.push(x);mx=Math.max(mx,x.km,x.plan)}
+ const barH=bars.map(x=>`<div class="rb${x.n===n?' on':''}"><div class="rbp" style="height:${x.plan/mx*100}%"></div><div class="rba" style="height:${x.km/mx*100}%"></div><span>W${x.n}</span></div>`).join('');
+ // gut / nicht so gut
+ const good=[],bad=[],tips=[];const ratio=w.plan?w.km/w.plan:0;const best=prevs.length&&w.km>Math.max(...prevs.map(x=>x.km));
+ if(w.req.length&&w.dn===w.req.length)good.push(`Alle ${w.req.length} Einheiten geschafft. Genau so wird man fit.`);
+ else if(pct>=75)good.push(`${w.dn} von ${w.req.length} Einheiten geschafft.`);
+ if(w.lgKm)good.push(`Langer Lauf über ${fkm(w.lgKm)} km erledigt. Das ist die wichtigste Einheit der Woche.`);
+ if(ratio>=.9&&ratio<=1.12)good.push(`Umfang im Plan: ${fkm(w.km)} von ${Math.round(w.plan)} km.`);
+ if(best&&w.km>0)good.push(`Neuer Wochenrekord: ${fkm(w.km)} km.`);
+ if(w.pace&&p&&p.pace&&w.pace<p.pace*.99&&(!w.feel||!p.feel||w.feel>=p.feel-.3))good.push(`Lockere Läufe ${pctS(w.pace,p.pace)} schneller als in der Vorwoche, ohne dass es sich schwerer angefühlt hat. Deine Grundlage wächst.`);
+ if(w.feel>=3.8)good.push(`Die Läufe haben sich gut angefühlt (Ø ${fkm(w.feel)}).`);
+ if(w.opt)good.push(w.opt===1?'Optionalen Zusatzlauf gemacht.':`${w.opt} optionale Zusatzläufe gemacht.`);
+ if(w.gym&&w.gymDn===w.gym)good.push('Alle Gym-Einheiten erledigt, das schützt Knie und Hüfte.');
+ if(w.offs&&w.offDn===w.offs)good.push('An allen Off-Tagen gedehnt.');
+ if(w.miss.length)bad.push('Verpasst: '+w.miss.map(e=>DOWS[(pd(e.date).getDay()+6)%7]+' '+(e.type==='gym'?e.text.split(',')[0]:e.km+' km '+T[e.type][0].replace('Langer Lauf','lang').replace('HOAM Running Club','Club'))).join(', ')+'.');
+ if(w.lg&&!w.lgKm)bad.push('Der lange Lauf fehlt. Er bringt dich am meisten Richtung 21,1 km.');
+ if(w.plan&&ratio<.8&&w.any)bad.push(`Nur ${Math.round(ratio*100)} % des geplanten Umfangs gelaufen.`);
+ const over=w.plan&&ratio>1.15&&(!p||!p.km||w.km>p.km*1.15);
+ if(over)bad.push(`Deutlich mehr als geplant (+${Math.round((ratio-1)*100)} %). Zu schnelle Steigerungen sind die häufigste Ursache für Laufverletzungen.`);
+ if(w.feel&&w.feel<=2.5)bad.push(`Die Läufe haben sich eher zäh angefühlt (Ø ${fkm(w.feel)}).`);
+ const tooFast=w.pace&&aPace&&w.pace<aPace*.95&&w.feel&&w.feel<=3;
+ if(tooFast)bad.push('Die lockeren Läufe waren deutlich schneller als sonst, haben sich aber nicht leicht angefühlt. Wahrscheinlich zu schnell.');
+ if(w.nt)bad.push(w.nt===1?'Ein lockerer Lauf ohne Zeit eingetragen. Mit Zeit wird die Pace-Statistik genauer.':`${w.nt} lockere Läufe ohne Zeit eingetragen. Mit Zeiten wird die Pace-Statistik genauer.`);
+ if(w.offs&&!w.offDn&&w.any)bad.push('An den Off-Tagen nicht gedehnt.');
+ const knee=/knie|schmerz|zwick|weh|ziehen|zieht/i.test(w.notes);
+ if(knee)bad.push('In deinen Notizen tauchen Beschwerden auf. Behalte das im Blick.');
+ // Tipps für die nächste Woche
+ const nx=n<22?n+1:null;
+ if(nx){const m2=add(START,(nx-1)*7),e2=add(m2,6);const ex=exams().filter(x=>x.date>=m2&&x.date<=e2);
+  if(knee)tips.push('Mach an Push- und Pull-Tagen die Knie-Extras. Bei stechendem Schmerz lieber eine Einheit auslassen als durchziehen.');
+  if(over)tips.push(`Bleib nächste Woche bei den geplanten ca. ${Math.round(WEEKKM[nx-1])} km, auch wenn es sich gut anfühlt.`);
+  if(w.lg&&!w.lgKm)tips.push('Plane den langen Lauf fest ein, zum Beispiel am Sonntagvormittag. Lieber langsam und vollständig als schnell und kurz.');
+  if(tooFast||(w.feel&&w.feel<=2.5))tips.push('Lauf die lockeren Einheiten wirklich locker: Du solltest dabei ganze Sätze sprechen können. Achte außerdem auf genug Schlaf.');
+  if(ex.length)tips.push(`Prüfung${ex.length>1?'en':''} ${ex.map(x=>'am '+fmt(x.date)+(x.title?' ('+x.title+')':'')).join(' und ')}: Die Kurzvariante zählt auch. Training darf in Prüfungswochen kürzer ausfallen.`);
+  if(LIGHT.includes(nx))tips.push('Nächste Woche ist eine leichte Woche. Weniger zu laufen ist jetzt genau richtig, dein Körper baut die Anpassungen ein.');
+  if(w.req.length&&w.dn<w.req.length&&!over)tips.push('Leg dir die Einheiten am Sonntagabend fest in den Kalender. Was einen festen Termin hat, passiert meistens auch.');
+  tips.push(TIPS[nx-1]);}
+ else tips.push('Gönn dir nach dem Rennen eine Woche mit nur kurzen, lockeren Läufen oder Spaziergängen. Und dann: Was ist das nächste Ziel?');
+ const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+ let next='';if(nx){const its=ITEMS.filter(e=>e.wk===nx);const lg=its.find(e=>e.type==='long')||its.find(e=>e.type==='race');
+  const key=[];if(lg)key.push((lg.type==='race'?'Rennen: ':'Langer Lauf: ')+lg.text);if(its.some(e=>e.type==='club'))key.push('Club');if(PLYO.includes(nx))key.push('Plyo im Leg Day');
+  next=`<div class="rnx"><b>Woche ${nx} · ${PH(nx)}</b>ca. ${Math.round(WEEKKM[nx-1])} km${key.length?' · '+key.join(' · '):''}</div>`}
+ return`<div class="rtiles">${tiles}</div>
+ <div class="rbars" aria-label="Kilometer der letzten Wochen">${barH}</div><p class="rbl"><i class="k1"></i>gelaufen <i class="k2"></i>geplant</p>
+ <h3>Das lief gut</h3><ul class="rgood">${li(good.length?good:['Jede Einheit zählt. Nächste Woche ist eine neue Chance.'])}</ul>
+ <h3>Da geht noch was</h3><ul class="rbad">${li(bad.length?bad:['Nichts. Starke Woche!'])}</ul>
+ <h3>${nx?'Tipps für Woche '+nx:'Und jetzt?'}</h3><ul class="rtips">${li(tips.slice(0,4))}</ul>${next}`}
+let repN=0;
+function repShow(n){repN=n;const w=wkData(n);
+ $('reph').textContent='Woche '+n;$('repsub').textContent=PH(n)+' · '+pd(w.m).getDate()+'.'+(pd(w.m).getMonth()+1)+'. bis '+fmt(add(w.m,6));
+ $('repbody').innerHTML=repHTML(n);$('repprev').disabled=n<=1;$('repnext').disabled=n>=Math.min(22,lastRepWk());$('repbody').scrollTop=0;
+ $('repdlg').querySelector('.dlg').scrollTop=0}
+function lastRepWk(){const wk=curWk(),dw=pd(today).getDay();if(dw===0){const ev=(EV[today]||[]).filter(checkable);if((ev.length&&ev.every(isDone))||new Date().getHours()>=18)return wk}return wk-1}
+function openRep(n){n=Math.max(1,Math.min(22,n));if(!state.done['rep:'+n]){state.done['rep:'+n]={v:1,t:Date.now()};save()}repShow(n);const d=$('repdlg');if(!d.open)d.showModal()}
+let repT=0;function maybeRep(){clearTimeout(repT);repT=setTimeout(()=>{const n=Math.min(22,lastRepWk());if(n<1||state.done['rep:'+n]||today>add(RACE,7))return;
+ if(document.querySelector('dialog[open]')||msOn||!wkData(n).any)return;openRep(n)},1600)}
+$('repprev').onclick=()=>repShow(Math.max(1,repN-1));$('repnext').onclick=()=>repShow(Math.min(22,repN+1));$('repok').onclick=()=>$('repdlg').close();
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rep]');if(!b)return;ev.stopPropagation();openRep(+b.dataset.rep)},true);
+
 // ---------- v11: bests + pace trend ----------
 function bestsHTML(){let fast=null,long=null,wkBest=0,wkN=0;
  for(const e of ITEMS){if(!isRun(e)||!isDone(e))continue;const l=LOG(e.id),k=akm(e);if(!long||k>long.k)long={k,d:e.date};
@@ -1767,8 +1915,30 @@ function smoothPath(P){const n=P.length;if(n<2)return'';const f=v=>+v.toFixed(2)
  for(let i=0;i<n-1;i++){if(m[i]===0){t[i]=t[i+1]=0;continue}const a=t[i]/m[i],b=t[i+1]/m[i],s=a*a+b*b;if(s>9){const k=3/Math.sqrt(s);t[i]=k*a*m[i];t[i+1]=k*b*m[i]}}
  let d=`M${f(P[0][0])},${f(P[0][1])}`;for(let i=0;i<n-1;i++){const h=dx[i]/3;d+=`C${f(P[i][0]+h)},${f(P[i][1]+t[i]*h)} ${f(P[i+1][0]-h)},${f(P[i+1][1]-t[i+1]*h)} ${f(P[i+1][0])},${f(P[i+1][1])}`}return d}
 function ftemp(t){return(t<0?'−':'')+fkm(Math.abs(t))+' °C'}
-function trendHTML(){const pts=[];for(let n=1;n<=22;n++){let s=0,k=0;for(const e of ITEMS){if(e.wk!==n||!isDone(e)||!['run','long','opt'].includes(e.type))continue;const l=LOG(e.id);if(l&&l.sec&&l.km){s+=l.sec;k+=l.km}}if(k)pts.push([n,s/k])}
- if(pts.length<2)return`<div class="trend"><h3>Pace-Trend lockerer Läufe</h3><p>Die Kurve erscheint, sobald du in zwei Wochen Zeiten für lockere Läufe eingetragen hast.</p></div>`;
+function trendSeg(){const m=ui.trm==='dow'?'dow':'all';return`<div class="sortr trm" role="group" aria-label="Ansicht Pace-Trend"><button type="button" data-trm="all" aria-pressed="${m==='all'}">Gesamt</button><button type="button" data-trm="dow" aria-pressed="${m==='dow'}">Gleicher Wochentag</button></div>`}
+function trendDow(){const R=[];for(const e of ITEMS){if(!isDone(e)||!EASY.includes(e.type))continue;const l=LOG(e.id);if(!(l&&l.sec&&l.km))continue;R.push({d:e.date,s:l.sec,k:l.km,dw:(pd(e.date).getDay()+6)%7})}
+ const cnt=[0,0,0,0,0,0,0];R.forEach(r=>cnt[r.dw]++);const td=(pd(today).getDay()+6)%7;
+ let wd=ui.trd;if(wd==null||!cnt[wd]){wd=cnt[td]?td:R.length?R.slice().sort((a,b)=>a.d<b.d?1:-1)[0].dw:td}
+ const chips=`<div class="trdw" role="group" aria-label="Wochentag">${DOWS.map((n,i)=>`<button type="button" data-trd="${i}" aria-pressed="${i===wd}"${cnt[i]?'':' disabled'}>${n}</button>`).join('')}</div>`;
+ const by={};R.filter(r=>r.dw===wd).forEach(r=>{const x=by[r.d]=by[r.d]||{s:0,k:0};x.s+=r.s;x.k+=r.k});
+ const S=Object.keys(by).sort().map(d=>({d,p:by[d].s/by[d].k}));const nm=DOWL[wd],pl=nm+'e';
+ const sh=d=>pd(d).getDate()+'.'+(pd(d).getMonth()+1)+'.';
+ const head=`<div class="trend"><h3>Pace-Trend lockerer Läufe</h3>${trendSeg()}${chips}`;
+ if(!S.length)return head+`<p>An ${pl}n gibt es noch keine lockeren Läufe mit Zeit.</p></div>`;
+ const L=S[S.length-1],P=S.length>1?S[S.length-2]:null,rest=S.slice(0,-1),av=rest.length?rest.reduce((a,b)=>a+b.p,0)/rest.length:0;
+ const lbl=L.d===today?'Heute':nm+', '+sh(L.d);const pc=(a,b)=>Math.abs((a-b)/b*100).toFixed(1).replace('.',',')+' %';
+ const vs=(a,b,txt)=>Math.abs(a-b)<.5?`gleich schnell wie ${txt}`:`${a<b?'▲':'▼'} ${pc(a,b)} ${a<b?'schneller':'langsamer'} als ${txt}`;
+ const pre=wd===td&&L.d!==today?`<p class="trn">Heute noch kein Lauf mit Zeit eingetragen. Verglichen wird der letzte ${nm}.</p>`:'';
+ let dl=`<div class="tdelta">${lbl}: ${fdur(L.p)}/km${P?' · '+vs(L.p,P.p,(L.d===today?'letzten '+nm:'am '+nm+' davor')+' ('+sh(P.d)+')'):''}</div>`;
+ if(P&&rest.length>1)dl+=`<div class="tdelta ${L.p<av?'up':'down'}">${vs(L.p,av,'dein '+nm+'s-Schnitt ('+fdur(av)+'/km)')}</div>`;
+ else if(P)dl=dl.replace('class="tdelta"',`class="tdelta ${L.p<P.p?'up':L.p>P.p?'down':''}"`);
+ if(S.length<2)return head+pre+dl+`<p>Ab dem zweiten ${nm} mit Zeit erscheint hier die Kurve.</p></div>`;
+ const ps=S.map(x=>x.p),lo=Math.min(...ps),hi=Math.max(...ps),rg=Math.max(hi-lo,10);const xs=S.map((x,i)=>i/(S.length-1)*100),ys=ps.map(p=>8+(p-lo)/rg*84);
+ const dots=S.map((x,i)=>`<i class="tdot${i===S.length-1?' last':''}" style="left:${xs[i].toFixed(2)}%;top:${ys[i].toFixed(2)}%" title="${sh(x.d)}: ${fdur(x.p)}/km"></i>`).join('');
+ return head+pre+dl+`<div class="tw"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${smoothPath(xs.map((x,i)=>[x,ys[i]]))}" fill="none" stroke="var(--teal)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>${dots}</div>
+ <div class="tl"><span>${sh(S[0].d)}: ${fdur(S[0].p)}/km</span><span class="${L.p<S[0].p?'up':'down'}">${sh(L.d)}: ${fdur(L.p)}/km${L.p<S[0].p?' ↑ schneller':''}</span></div></div>`}
+function trendHTML(){if(ui.trm==='dow')return trendDow();const pts=[];for(let n=1;n<=22;n++){let s=0,k=0;for(const e of ITEMS){if(e.wk!==n||!isDone(e)||!['run','long','opt'].includes(e.type))continue;const l=LOG(e.id);if(l&&l.sec&&l.km){s+=l.sec;k+=l.km}}if(k)pts.push([n,s/k])}
+ if(pts.length<2)return`<div class="trend"><h3>Pace-Trend lockerer Läufe</h3>${trendSeg()}<p>Die Kurve erscheint, sobald du in zwei Wochen Zeiten für lockere Läufe eingetragen hast.</p></div>`;
  const ps=pts.map(p=>p[1]),lo=Math.min(...ps),hi=Math.max(...ps),rg=Math.max(hi-lo,10);const n0=pts[0][0],n1=pts[pts.length-1][0],span=Math.max(n1-n0,1);
  const xy=pts.map(([n,p])=>[((n-n0)/span*100).toFixed(2),(8+(p-lo)/rg*84).toFixed(2)]);
  const better=ps[ps.length-1]<ps[0];
@@ -1778,7 +1948,7 @@ function trendHTML(){const pts=[];for(let n=1;n<=22;n++){let s=0,k=0;for(const e
   dl=Math.abs(a-b)<.5?`<div class="tdelta">Diese Woche: ${fdur(a)}/km · gleich schnell wie ${lbl}</div>`:`<div class="tdelta ${a<b?'up':'down'}">Diese Woche: ${fdur(a)}/km · ${a<b?'▲':'▼'} ${pct(a,b)} ${a<b?'schneller':'langsamer'} als ${lbl}</div>`}
  else if(pts.length>=2){const L=pts.length-1,a=pts[L][1],b=pts[L-1][1];
   dl=`<div class="tdelta ${a<b?'up':a>b?'down':''}">${ci<0?'Diese Woche noch keine lockeren Läufe mit Zeit. ':''}Woche ${pts[L][0]}: ${Math.abs(a-b)<.5?'gleich schnell wie':`${a<b?'▲':'▼'} ${pct(a,b)} ${a<b?'schneller':'langsamer'} als`} Woche ${pts[L-1][0]}</div>`}
- return`<div class="trend"><h3>Pace-Trend lockerer Läufe</h3>${dl}<div class="tw"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${smoothPath(xy.map(p=>p.map(Number)))}" fill="none" stroke="var(--teal)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+ return`<div class="trend"><h3>Pace-Trend lockerer Läufe</h3>${trendSeg()}${dl}<div class="tw"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${smoothPath(xy.map(p=>p.map(Number)))}" fill="none" stroke="var(--teal)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
  <div class="tl"><span>Woche ${n0}: ${fdur(ps[0])}/km</span><span class="${better?'up':'down'}">Woche ${n1}: ${fdur(ps[ps.length-1])}/km ${better?'↑ schneller':''}</span></div></div>`}
 // ---------- v11: countdown days (only on that exact day) ----------
 const CD={150:'Noch 150 Tage · die Reise läuft',100:'Noch 100 Tage bis zum Start!',75:'Noch 75 Tage · etwa Halbzeit',50:'Noch 50 Tage!',30:'Noch 30 Tage · der Endspurt beginnt',21:'Noch 3 Wochen',14:'Noch 2 Wochen · bald beginnt das Tapering',7:'Noch 1 Woche · Race Week!',3:'Noch 3 Tage · Beine hochlegen',1:'Morgen ist Renntag!'};
@@ -2080,7 +2250,7 @@ function selectDay(s,el){const kind=el&&el.closest('#cal')?'.day':el&&el.classLi
   const st0=(n.closest('.pn')||{scrollTop:scrollY}).scrollTop;if(dy<-1&&st0+dy<0&&dc.compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING){dc.style.minHeight=(dc.offsetHeight-(st0+dy))+'px';dy=n.getBoundingClientRect().top-y0}
   if(Math.abs(dy)>1){const sc=n.closest('.pn');if(sc)sc.scrollTop+=dy;else window.scrollBy(0,dy)}}}
 }
-function render(){applyVol();applyMoves();head();regv();racecardv();cal();calLegv();dayLock();weekv();tipv();recapv();diaryv();badgesv();railDay()}
+function render(){applyVol();applyMoves();head();regv();racecardv();cal();calLegv();dayLock();weekv();tipv();recapv();diaryv();badgesv();railDay();maybeRep()}
 function cache(){try{localStorage.setItem('hm27',JSON.stringify(state))}catch(e){}}
 let tmr;function save(){cache();clearTimeout(tmr);tmr=setTimeout(sync,800)}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-reg]')){const c=state.done.anmeldung;const before=got();state.done.anmeldung={v:c&&c.v?0:1,t:Date.now()};save();render();if(!(c&&c.v)){haptic();celebrate(before)}return}

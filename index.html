@@ -1125,6 +1125,62 @@ dialog.wrap{background:#1d2d7c}
 .rnx{margin-top:16px;border:2px solid var(--navy);background:var(--wash);padding:10px 12px;font-size:14px}
 .rnx b{display:block;font-family:var(--F);font-stretch:58%;text-transform:uppercase;letter-spacing:.04em;font-size:16px;color:var(--navy)}
 #repdlg .row{margin-top:18px}
+/* v61: Mittwoch Run Club / Track */
+.wedc{margin-top:10px}
+.wseg{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid var(--navy)}
+.wseg button{min-height:38px;padding:0 16px;border:0;background:var(--paper);color:var(--navy);font-family:var(--F);font-stretch:58%;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:15px;cursor:pointer}
+.wseg button+button{border-left:2px solid var(--navy)}
+.wseg button[aria-pressed=true]{background:var(--navy);color:var(--onnavy)}
+.trk{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:10px}
+.trkr>span{display:block;font-family:var(--F);font-stretch:58%;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--red);margin-bottom:5px}
+.trkc{display:flex;flex-wrap:wrap;gap:5px}
+.trkc button{min-width:46px;min-height:34px;padding:0 8px;border:1.5px solid var(--navy);background:var(--paper);color:var(--navy);font-weight:600;font-size:14px;cursor:pointer}
+.trkc button[aria-pressed=true]{background:var(--navy);color:var(--onnavy)}
+.trks{display:inline-flex;align-items:center;border:2px solid var(--navy)}
+.trks button{width:42px;height:38px;border:0;background:var(--paper);color:var(--navy);font-size:22px;line-height:1;cursor:pointer}
+.trks button:disabled{opacity:.3;cursor:default}
+.trks b{min-width:48px;text-align:center;font-family:var(--F);font-stretch:54%;font-weight:700;font-size:24px;color:var(--navy);border-left:2px solid var(--navy);border-right:2px solid var(--navy);line-height:38px}
+.trksum{margin:0;font-size:13px;color:var(--mute)}
+/* v62: Track-Coach */
+.tco{align-self:flex-start;margin-top:4px}
+.trkdone{margin-top:8px;font-size:13px;color:var(--mute)}.trkdone b{display:block;font-family:var(--F);font-stretch:58%;text-transform:uppercase;letter-spacing:.05em;color:var(--red);font-size:13px}
+dialog.tcd{width:100%;max-width:520px;height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border:0!important;background:var(--paper);color:var(--ink);box-shadow:none!important}
+dialog.tcd::backdrop{background:var(--paper)}
+.tcw{height:100%;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.tchd{text-align:center;border-bottom:2px solid var(--navy);padding-bottom:12px}
+.tchd h2{margin:4px 0 0;font-size:44px}.tchd p{margin:4px 0 0;color:var(--mute)}
+.tcm{display:grid!important;grid-template-columns:1fr 1fr}
+.tcrow{display:grid;grid-template-columns:90px auto 1fr;align-items:center;gap:10px}
+.tcrow>span{font-family:var(--F);font-stretch:58%;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--red)}
+.tcrow small{color:var(--mute);font-size:13px}
+.tcst{display:inline-flex;align-items:center;border:2px solid var(--navy)}
+.tcst button{width:44px;height:42px;border:0;background:var(--paper);color:var(--navy);font-size:22px;cursor:pointer}
+.tcst b{min-width:64px;text-align:center;font-family:var(--F);font-stretch:54%;font-size:26px;color:var(--navy);border-left:2px solid var(--navy);border-right:2px solid var(--navy);line-height:42px}
+.tcgps{margin:0;padding:10px 12px;border:2px dashed var(--line);font-size:14px;color:var(--mute)}
+.tcgps.ok{border:2px solid var(--navy);color:var(--navy);font-weight:600}
+.tchow{margin:0;padding:0 0 0 18px;font-size:14px;line-height:1.45;color:var(--mute);display:flex;flex-direction:column;gap:6px}
+.tcw .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.tcw .row .b{width:100%;min-height:52px}
+.tcx{align-self:center}
+.tcrun{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding-top:6vh}
+.tcl{font-family:var(--F);font-stretch:50%;font-weight:780;text-transform:uppercase;font-size:clamp(44px,15vw,72px);line-height:1;color:var(--navy)}
+.tcrun.fast .tcl{color:var(--red)}
+.tcbig{font-family:var(--F);font-stretch:50%;font-weight:760;font-size:clamp(110px,40vw,190px);line-height:.9;color:var(--navy);font-variant-numeric:tabular-nums}
+.tcbig small{font-size:.35em}
+.tcsub{font-size:17px;color:var(--mute)}
+.tcwarn{margin:0;color:var(--red);font-weight:600;font-size:14px}
+.tcspl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:13px;color:var(--mute);min-height:18px}
+.tcbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:auto}
+.tcbtns .b{min-height:56px;padding:0 4px;font-size:14px!important;letter-spacing:0!important}
+.tclock{position:absolute;inset:0;z-index:5;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.tclock .tcl{color:#fff}.tclock .tcbig{color:#fff}.tclock .tcsub{color:#aab}
+.tcun{position:absolute;left:24px;right:24px;bottom:calc(30px + env(safe-area-inset-bottom));border:1.5px solid #556;padding:14px;font-size:14px;color:#aab}
+.tcun i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.18)}
+.tcun span{position:relative}
+.tctab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tctab th{font-family:var(--F);font-stretch:58%;text-transform:uppercase;letter-spacing:.05em;font-size:13px;color:var(--red);text-align:left;border-bottom:2px solid var(--navy);padding:6px 4px}
+.tctab td{border-bottom:1px solid var(--line);padding:7px 4px;font-size:15px}
+.tcn{margin:0;color:var(--mute);font-size:14px;text-align:center}
 </style>
 </head>
 <body><div class="sbar" aria-hidden="true"></div>
@@ -1261,6 +1317,7 @@ dialog.wrap{background:#1d2d7c}
 <div id="repbody"></div>
 <div class="row"><button class="b pri" type="button" id="repok">Weiter geht’s</button></div>
 </form></dialog>
+<dialog id="tcdlg" class="tcd" aria-label="Track-Coach"><div class="tcw" id="tcb"></div><div class="tclock" id="tclock" hidden></div></dialog>
 <dialog id="swdlg"><form class="dlg" id="swform">
 <h2>Dehntag tauschen</h2><p id="swp"></p>
 <div class="swl" id="swl" role="group" aria-label="Tag zum Tauschen"></div>
@@ -1355,19 +1412,143 @@ function exams(){const m={...EXDEF};for(const k in state.done)if(k.startsWith('e
 function shortOf(e){if(!checkable(e)||e.type==='opt'||e.type==='race')return null;
  if(e.type==='run')return{text:'30 min locker',km:Math.min(e.km,5)};
  if(e.type==='long'){const k=Math.round(e.km*.65);return{text:k+' km locker statt '+e.km,km:k}}
- if(e.type==='club')return{text:'20 min alleine bei ca. 5:35/km',km:4};
+ if(e.type==='club'){if(e.track){const r=Math.max(3,Math.ceil(e.track.reps/2));return{text:r+' × '+e.track.fast+' m statt '+e.track.reps,km:Math.round((3+r*(e.track.fast+e.track.jog)/1000)*10)/10}}return{text:'20 min alleine bei ca. 5:35/km',km:4}}
  if(e.type==='gym')return e.text.startsWith('Beine')?{text:'Goblet Squats, Step-ups und Soleus-Wadenheben je 2 Sätze, ca. 20 min',km:0}:{text:'2 Übungen à 3 Sätze, ca. 25 min',km:0};
  return null}
 const isShort=e=>isDone(e)&&state.done[e.id]&&state.done[e.id].var==='short';
 const SF=.6;const wf=e=>isShort(e)?SF:1;
 // ---------- v20: weekly volume adjustment ----------
-ITEMS.forEach(e=>{e.bkm=e.km;e.btext=e.text});
+ITEMS.forEach(e=>{e.bkm=e.km;e.btext=e.text;e.bhint=e.hint});
+// ---------- v61: Mittwoch: Run Club oder Track ----------
+const TRK={fast:[200,300,400,600,800,1000],jog:[100,200,300,400],min:4,max:12};
+function trkDef(){const d=ui.trk||{};return{fast:TRK.fast.includes(d.fast)?d.fast:400,jog:TRK.jog.includes(d.jog)?d.jog:200,reps:Math.min(TRK.max,Math.max(TRK.min,d.reps||8))}}
+function wedCfg(e){const s=state.done['wed:'+e.id];if(!(s&&s.v&&s.mode==='track'))return null;const d=trkDef();
+ const fast=TRK.fast.includes(s.fast)?s.fast:d.fast,jog=TRK.jog.includes(s.jog)?s.jog:d.jog,reps=Math.min(TRK.max,Math.max(TRK.min,s.reps||d.reps));
+ const km=Math.round((3+reps*(fast+jog)/1000)*10)/10;
+ return{fast,jog,reps,km,text:`Track: ${reps} × ${fast} m schnell, ${jog} m traben`,
+  hint:`Ca. 1,5 km einlaufen, dann ${reps} Wiederholungen. Schnell heißt zügig, aber kontrolliert, etwa 5-km-Renntempo. Die ${jog} m Trabpause ganz locker. Zum Schluss ca. 1,5 km auslaufen.`}}
+function wedSet(id,patch){const cur=state.done['wed:'+id];const base=cur&&cur.v?cur:{mode:'club'};const n={...base,...patch,v:1,t:Date.now()};
+ if(n.mode==='track'){const d=trkDef();n.fast=n.fast||d.fast;n.jog=n.jog||d.jog;n.reps=n.reps||d.reps;ui.trk={fast:n.fast,jog:n.jog,reps:n.reps};saveUi()}
+ state.done['wed:'+id]=n;save();render()}
+function wedHTML(e){if(e.type!=='club')return'';const w=e.track;
+ if(isDone(e)){const r=state.done['trk:'+e.id];return r&&r.v&&r.splits&&r.splits.length?`<div class="trkdone"><b>Splits ${r.fast} m</b>${r.splits.map(s=>mmss(s[0])).join(' · ')}</div>`:''}
+ const chips=(k,arr,cur)=>arr.map(v=>`<button type="button" data-wedk="${k}" data-wid="${e.id}" data-v="${v}" aria-pressed="${v===cur}">${v}</button>`).join('');
+ return`<div class="wedc"><div class="wseg" role="group" aria-label="Mittwochstraining"><button type="button" data-wedm="club" data-wid="${e.id}" aria-pressed="${!w}">Run Club</button><button type="button" data-wedm="track" data-wid="${e.id}" aria-pressed="${!!w}">Track</button></div>
+ ${w?`<div class="trk"><div class="trkr"><span>Schnell (m)</span><div class="trkc">${chips('fast',TRK.fast,w.fast)}</div></div>
+ <div class="trkr"><span>Traben (m)</span><div class="trkc">${chips('jog',TRK.jog,w.jog)}</div></div>
+ <div class="trkr"><span>Wiederholungen</span><div class="trks"><button type="button" data-wedr="-1" data-wid="${e.id}" aria-label="Eine Wiederholung weniger"${w.reps<=TRK.min?' disabled':''}>−</button><b>${w.reps}</b><button type="button" data-wedr="1" data-wid="${e.id}" aria-label="Eine Wiederholung mehr"${w.reps>=TRK.max?' disabled':''}>+</button></div></div>
+ <p class="trksum">${w.reps} × ${w.fast} m = ${fkm(w.reps*w.fast/1000)} km schnell · insgesamt ca. ${fkm(w.km)} km mit Ein- und Auslaufen</p>
+ <button type="button" class="b pri tco" data-tco="${e.id}">▶ Track-Coach starten</button></div>`:''}</div>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-wedm],[data-wedk],[data-wedr]');if(!b)return;const id=b.dataset.wid;
+ if(b.dataset.wedm){wedSet(id,{mode:b.dataset.wedm});return}
+ const s=state.done['wed:'+id]||{};if(b.dataset.wedk){wedSet(id,{mode:'track',[b.dataset.wedk]:+b.dataset.v});return}
+ const w=ITEMS.find(x=>x.id===id).track;if(w)wedSet(id,{mode:'track',reps:Math.min(TRK.max,Math.max(TRK.min,w.reps+ +b.dataset.wedr))})});
+// ---------- v62: Track-Coach (Ansagen über Kopfhörer, GPS oder Zeit) ----------
+const TC={};let tcInt=0,tcWatch=null,tcWL=null,tcAC=null;
+const tcDefFs=m=>Math.max(15,Math.round(m*.27/5)*5),tcDefJs=m=>Math.max(15,Math.round(m*.45/5)*5);
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+pad(s%60)};
+const sayT=s=>{s=Math.round(s);const m=Math.floor(s/60),r=s%60;return m?(m===1?'eine Minute':m+' Minuten')+(r?' '+r:''):r+' Sekunden'};
+function gdist(a,b){const R=6371e3,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r;const x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function tcBeep(kind){try{if(!tcAC)return;const t=tcAC.currentTime;const seq=kind==='go'?[[1320,.45]]:kind==='jog'?[[700,.18],[470,.3]]:kind==='end'?[[880,.15],[1100,.15],[1320,.5]]:[[880,.12]];let o=t;
+ for(const[f,d]of seq){const g=tcAC.createGain(),os=tcAC.createOscillator();os.type='sine';os.frequency.value=f;g.gain.setValueAtTime(0,o);g.gain.linearRampToValueAtTime(.55,o+.01);g.gain.setValueAtTime(.55,o+d-.04);g.gain.linearRampToValueAtTime(0,o+d);os.connect(g).connect(tcAC.destination);os.start(o);os.stop(o+d+.02);o+=d+.06}}catch(e){}}
+function tcSay(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+async function tcWake(){try{if(navigator.wakeLock&&!document.hidden)tcWL=await navigator.wakeLock.request('screen')}catch(e){tcWL=null}}
+function tcGps(on){if(!on){if(tcWatch!==null)try{navigator.geolocation.clearWatch(tcWatch)}catch(e){}tcWatch=null;return}
+ if(tcWatch!==null||!navigator.geolocation)return;TC.acc=null;TC.prev=null;
+ tcWatch=navigator.geolocation.watchPosition(p=>{const c=p.coords;TC.acc=c.accuracy;TC.fixAt=Date.now();if(c.accuracy>30)return;
+  const pt={lat:c.latitude,lon:c.longitude,t:p.timestamp||Date.now()};
+  if(TC.prev){const d=gdist(TC.prev,pt),dt=(pt.t-TC.prev.t)/1000;if(dt<=0)return;const v=d/dt;if(v>10){TC.prev=pt;return}
+   if(d<Math.max(2,c.accuracy*.2)&&dt<6)return;
+   if(TC.run&&!TC.paused&&TC.ph){TC.pd+=d}TC.spd=c.speed!=null&&c.speed>=0?c.speed:(TC.spd?TC.spd*.5+v*.5:v)}
+  TC.prev=pt;tcSetupGps()},err=>{TC.gerr=err.code===1?'Standort nicht freigegeben. Erlaube den Standort für diese App in den Einstellungen.':'Kein GPS-Signal.';tcSetupGps()},{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
+function tcOpen(id){const e=ITEMS.find(x=>x.id===id);if(!e||!e.track)return;const s=state.done['wed:'+id]||{};
+ Object.assign(TC,{id,e,w:e.track,mode:ui.tcm==='time'?'time':'gps',fs:s.fs||tcDefFs(e.track.fast),js:s.js||tcDefJs(e.track.jog),run:false,done:false,gerr:'',lock:false});
+ tcSetup();const d=$('tcdlg');if(!d.open)d.showModal();if(TC.mode==='gps')tcGps(true)}
+function tcSetup(){const{w,mode}=TC;const tm=mode==='time';
+ const st=(k,v)=>`<div class="tcst"><button type="button" data-tcs="${k}" data-d="-5" aria-label="5 Sekunden weniger">−</button><b>${mmss(v)}</b><button type="button" data-tcs="${k}" data-d="5" aria-label="5 Sekunden mehr">+</button></div>`;
+ $('tcb').innerHTML=`<div class="tchd"><span class="repk">Track-Coach</span><h2>${w.reps} × ${w.fast} m</h2><p>${w.jog} m traben dazwischen</p></div>
+ <div class="wseg tcm" role="group" aria-label="Steuerung"><button type="button" data-tcm="gps" aria-pressed="${!tm}">Nach Strecke</button><button type="button" data-tcm="time" aria-pressed="${tm}">Nach Zeit</button></div>
+ ${tm?`<div class="tcrow"><span>Schnell</span>${st('fs',TC.fs)}<small>≈ ${mmss(TC.fs/w.fast*1000)}/km</small></div><div class="tcrow"><span>Traben</span>${st('js',TC.js)}<small>≈ ${mmss(TC.js/w.jog*1000)}/km</small></div>`
+  :`<p class="tcgps" id="tcgps"></p>`}
+ <ul class="tchow"><li>Ansagen und Töne kommen über die Kopfhörer. Deine Musik läuft weiter und wird bei Ansagen kurz leiser.</li><li>Stummschalter am iPhone aus, sonst hörst du die Töne nicht. Mit „Ton testen“ prüfst du das.</li><li>Der Bildschirm bleibt an. Tipp beim Laufen auf „Sperren“, dann kann in der Hosentasche nichts versehentlich gedrückt werden.</li><li>Nicht die Seitentaste drücken: Dann schläft das iPhone ein und der Coach hält an.</li></ul>
+ <div class="row"><button class="b" type="button" data-tctest>Ton testen</button><button class="b pri" type="button" data-tcgo id="tcgo">Start</button></div>
+ <button class="xbtn tcx" type="button" data-tcx>Schließen</button>`;tcSetupGps()}
+function tcSetupGps(){if(TC.run)return;const g=$('tcgps'),b=$('tcgo');if(!g||!b)return;const ok=TC.acc!=null&&TC.acc<=30;
+ g.className='tcgps'+(ok?' ok':'');g.textContent=TC.gerr?TC.gerr:TC.acc==null?'GPS wird gesucht … Geh am besten schon raus auf die Bahn.':ok?`GPS bereit · Genauigkeit ±${Math.round(TC.acc)} m`:`GPS noch ungenau (±${Math.round(TC.acc)} m) … kurz warten`;
+ b.disabled=!ok}
+function tcPhases(){const{w}=TC;const P=[];for(let i=1;i<=w.reps;i++){P.push({k:'fast',i});if(i<w.reps)P.push({k:'jog',i})}return P}
+function tcStart(){try{tcAC=tcAC||new (window.AudioContext||window.webkitAudioContext)();tcAC.resume()}catch(e){}
+ tcSay('Los gehts in fünf Sekunden');tcWake();
+ Object.assign(TC,{run:true,paused:false,P:tcPhases(),idx:-1,ph:null,splits:[],pd:0,t0:performance.now(),pt0:0,pau:0,last:null,missed:false,cd:5,lock:false});
+ tcRunUI();clearInterval(tcInt);tcInt=setInterval(tcTick,200)}
+function tcTarget(p){return TC.mode==='gps'?(p.k==='fast'?TC.w.fast:TC.w.jog):(p.k==='fast'?TC.fs:TC.js)}
+function tcNext(){const{w}=TC;const now=performance.now();
+ if(TC.ph&&TC.ph.k==='fast'){TC.splits.push([(now-TC.pt0-TC.pau)/1000,TC.mode==='gps'?TC.pd:w.fast])}
+ TC.idx++;if(TC.idx>=TC.P.length){tcFinish();return}
+ TC.ph=TC.P[TC.idx];TC.pt0=now;TC.pau=0;TC.pd=0;TC.last=null;
+ const p=TC.ph,tg=tcTarget(p),gps=TC.mode==='gps';
+ if(p.k==='fast'){tcBeep('go');tcSay((p.i===w.reps?'Letzte Wiederholung! ':'Los! '+p.i+'. von '+w.reps+'. ')+(gps?tg+' Meter schnell':sayT(tg)+' schnell'))}
+ else{tcBeep('jog');const sp=TC.splits[TC.splits.length-1];tcSay('Traben. '+(sp?sayT(sp[0])+'. ':'')+(gps?tg+' Meter':sayT(tg))+' locker.')}
+ tcRunUI()}
+function tcTick(){if(!TC.run)return;const now=performance.now();
+ if(TC.paused){tcRunUI(true);return}
+ if(TC.idx<0){const left=5-(now-TC.t0)/1000;const c=Math.ceil(left);if(c<TC.cd&&c>=1&&c<=3)tcBeep('tick');TC.cd=c;if(left<=0)tcNext();else tcRunUI(true);return}
+ const p=TC.ph,tg=tcTarget(p),el=(now-TC.pt0-TC.pau)/1000;let rem,eta;
+ if(TC.mode==='gps'){rem=tg-TC.pd;eta=TC.spd>.8?rem/TC.spd:99}else{rem=tg-el;eta=rem}
+ const c=Math.ceil(eta);if(TC.last!=null&&c<TC.last&&c>=1&&c<=3&&rem>0)tcBeep('tick');TC.last=c;
+ if(rem<=0){tcNext();return}tcRunUI(true)}
+function tcRunUI(soft){const{w}=TC;const b=$('tcb');const p=TC.ph,gps=TC.mode==='gps';const now=performance.now();
+ let big='',lbl='',sub='';
+ if(TC.idx<0){lbl='Gleich gehts los';big=String(Math.max(1,Math.ceil(5-(now-TC.t0)/1000)));sub='Wiederholung 1 von '+w.reps}
+ else{const tg=tcTarget(p),el=(now-TC.pt0-(TC.paused?now-TC.pz:0)-TC.pau)/1000;lbl=p.k==='fast'?'Schnell':'Traben';
+  big=gps?Math.max(0,Math.round(tg-TC.pd))+'<small> m</small>':mmss(tg-el);sub=(p.k==='fast'?'Wiederholung ':'Pause nach ')+p.i+' von '+w.reps+(gps?' · '+mmss(el):'')}
+ if(soft&&b.querySelector('.tcbig')){b.querySelector('.tcl').textContent=TC.paused?'Pausiert':lbl;b.querySelector('.tcbig').innerHTML=big;b.querySelector('.tcsub').textContent=sub;
+  const lk=$('tclock');if(lk&&!lk.hidden){lk.querySelector('.tcl').textContent=TC.paused?'Pausiert':lbl;lk.querySelector('.tcbig').innerHTML=big;lk.querySelector('.tcsub').textContent=sub}
+  const gw=b.querySelector('.tcwarn');if(gw)gw.hidden=!(gps&&(!TC.fixAt||Date.now()-TC.fixAt>8000));return}
+ const sp=TC.splits.map((s,i)=>`<span>${i+1}: ${mmss(s[0])}</span>`).join('');
+ b.innerHTML=`<div class="tcrun ${p?p.k:'pre'}"><div class="tcl">${TC.paused?'Pausiert':lbl}</div><div class="tcbig">${big}</div><div class="tcsub">${sub}</div>
+ <p class="tcwarn" hidden>GPS-Signal schwach</p>${TC.missed?'<p class="tcwarn">Die App war im Hintergrund, dabei wurden Ansagen verpasst.</p>':''}
+ <div class="tcspl">${sp}</div>
+ <div class="tcbtns"><button type="button" class="b" data-tcp>${TC.paused?'Weiter':'Pause'}</button><button type="button" class="b" data-tcn>Überspringen</button><button type="button" class="b tclk" data-tcl aria-label="Bildschirm sperren">Sperren</button></div>
+ <button class="xbtn tcx" type="button" data-tcend>Beenden</button></div>`}
+function tcFinish(){clearInterval(tcInt);TC.run=false;TC.done=true;tcBeep('end');const{w}=TC;
+ const n=TC.splits.length;tcSay(n>=w.reps?'Geschafft! Alle '+w.reps+' Wiederholungen. Jetzt locker auslaufen.':'Training beendet. '+n+' Wiederholungen.');
+ tcGps(false);try{tcWL&&tcWL.release()}catch(e){}tcWL=null;$('tclock').hidden=true;
+ if(n){state.done['trk:'+TC.id]={v:1,t:Date.now(),mode:TC.mode,fast:w.fast,splits:TC.splits.map(s=>[Math.round(s[0]*10)/10,Math.round(s[1])])};save()}
+ const av=n?TC.splits.reduce((a,s)=>a+s[0],0)/n:0;const rows=TC.splits.map((s,i)=>`<tr><td>${i+1}</td><td>${mmss(s[0])}</td><td>${Math.round(s[1])} m</td><td>${s[1]>50?mmss(s[0]/s[1]*1000)+'/km':'–'}</td></tr>`).join('');
+ $('tcb').innerHTML=`<div class="tchd"><span class="repk">Track-Coach</span><h2>${n>=w.reps?'Geschafft!':'Beendet'}</h2><p>${n} von ${w.reps} × ${w.fast} m${n?' · Ø '+mmss(av):''}</p></div>
+ ${n?`<table class="tctab"><thead><tr><th>#</th><th>Zeit</th><th>Strecke</th><th>Pace</th></tr></thead><tbody>${rows}</tbody></table>`:''}
+ <p class="tcn">Jetzt noch ca. 1,5 km locker auslaufen.</p>
+ <div class="row">${isDone(TC.e)?'':'<button class="b pri" type="button" data-tcdone>Einheit abhaken</button>'}<button class="b" type="button" data-tcx>Schließen</button></div>`}
+function tcStop(){clearInterval(tcInt);TC.run=false;tcGps(false);try{tcWL&&tcWL.release()}catch(e){}tcWL=null;try{speechSynthesis.cancel()}catch(e){}$('tclock').hidden=true}
+document.addEventListener('visibilitychange',()=>{if(!TC.run)return;if(document.hidden)TC.missed=true;else{tcWake();tcRunUI()}});
+document.addEventListener('click',ev=>{const t=ev.target;
+ const o=t.closest('[data-tco]');if(o){tcOpen(o.dataset.tco);return}
+ if(!t.closest('#tcdlg'))return;
+ const m=t.closest('[data-tcm]');if(m){TC.mode=m.dataset.tcm;ui.tcm=TC.mode;saveUi();tcGps(TC.mode==='gps');tcSetup();return}
+ const s=t.closest('[data-tcs]');if(s){const k=s.dataset.tcs;TC[k]=Math.min(600,Math.max(10,TC[k]+ +s.dataset.d));const cur=state.done['wed:'+TC.id];if(cur&&cur.v){state.done['wed:'+TC.id]={...cur,[k]:TC[k],t:Date.now()};save()}tcSetup();return}
+ if(t.closest('[data-tctest]')){try{tcAC=tcAC||new (window.AudioContext||window.webkitAudioContext)();tcAC.resume()}catch(e){}tcBeep('go');setTimeout(()=>tcSay('Test. So klingen die Ansagen.'),600);return}
+ if(t.closest('[data-tcgo]')){tcStart();return}
+ if(t.closest('[data-tcp]')){const now=performance.now();if(TC.paused){TC.pau+=now-TC.pz;TC.paused=false;tcSay('Weiter')}else{TC.pz=now;TC.paused=true;tcSay('Pause')}tcRunUI();return}
+ if(t.closest('[data-tcn]')){if(TC.idx>=0)tcNext();else{TC.t0=performance.now()-5000}return}
+ if(t.closest('[data-tcl]')){const lk=$('tclock');lk.hidden=false;lk.innerHTML=`<div class="tcl"></div><div class="tcbig"></div><div class="tcsub"></div><div class="tcun"><i></i><span>Zum Entsperren 2 Sekunden gedrückt halten</span></div>`;tcRunUI(true);return}
+ if(t.closest('[data-tcend]')){tcSay('Training beendet');tcFinish();return}
+ if(t.closest('[data-tcdone]')){$('tcdlg').close();setTimeout(()=>toggleItem(TC.id,true,null),250);return}
+ if(t.closest('[data-tcx]')){$('tcdlg').close()}});
+document.getElementById('tcdlg').addEventListener('close',tcStop);
+document.getElementById('tcdlg').addEventListener('cancel',ev=>{if(TC.run)ev.preventDefault()});
+(()=>{const lk=document.getElementById('tclock');let tm=0;const bar=()=>lk.querySelector('.tcun i');
+ const down=ev=>{ev.preventDefault();const b=bar();if(b){b.style.transition='width 2s linear';b.style.width='100%'}tm=setTimeout(()=>{lk.hidden=true},2000)};
+ const up=()=>{clearTimeout(tm);const b=bar();if(b){b.style.transition='none';b.style.width='0'}};
+ lk.addEventListener('pointerdown',down);lk.addEventListener('pointerup',up);lk.addEventListener('pointercancel',up);lk.addEventListener('pointerleave',up);lk.addEventListener('contextmenu',e=>e.preventDefault())})();
+
 const VOLT=['run','long','opt'];
 function volCfg(){const v=state.done.vol;return v&&v.v?v:{pct:0,from:1}}
 function applyVol(){const v=volCfg();const f=1+(v.pct||0)/100;
  for(const e of ITEMS){if(!VOLT.includes(e.type)||e.wk<v.from||f===1){e.km=e.bkm;e.text=e.btext;continue}
   const sc=x=>Math.min(e.type==='long'?22:12,Math.round(x*f));e.km=sc(e.bkm);
   e.text=e.btext.replace(/^(\D*?)(\d+)(–(\d+))? km/,(m,pre,a,r,b)=>pre+sc(+a)+(b?'–'+sc(+b):'')+' km')}
+ for(const e of ITEMS){if(e.type!=='club')continue;const w=wedCfg(e);e.track=w;e.km=w?w.km:e.bkm;e.text=w?w.text:e.btext;e.hint=w?w.hint:e.bhint}
  for(let i=0;i<22;i++)WEEKKM[i]=ITEMS.filter(e=>e.wk===i+1&&['run','long','club','race'].includes(e.type)).reduce((a,e)=>a+e.km,0)}
 ITEMS.forEach(e=>e.orig=e.date);
 const MOVABLE=e=>checkable(e)&&e.type!=='race';
@@ -1472,10 +1653,10 @@ function dayv(){const ev=EV[sel]||[];$('dtitle').textContent=sel===today?'Heute'
  const exT=(EV[add(sel,1)]||[]).find(x=>x.type==='exam'),exN=(EV[sel]||[]).find(x=>x.type==='exam');
  const exh=exN?`<li class="exh"><b>Heute Prüfung. Viel Erfolg!</b>Training nur, wenn es passt. Die Kurzvariante zählt auch.</li>`:exT?`<li class="exh"><b>Morgen Prüfung: ${exT.text.replace('Prüfung: ','')}</b>Wenn es knapp wird, ist die Kurzvariante völlig okay. Harte Einheiten lieber verschieben.</li>`:'';
  const hasCk=ev.some(e=>checkable(e)),off=!hasCk&&isOff(sel);
- $('items').innerHTML=exh+wxTomorrow()+ev.filter(e=>hasCk||e.type!=='rest').map(e=>{const[tl,c]=T[e.type];const ck=checkable(e),d=isDone(e);
+ $('items').innerHTML=exh+wxTomorrow()+ev.filter(e=>hasCk||e.type!=='rest').map(e=>{const[tl0,c]=T[e.type];const tl=e.track?'Track':tl0;const ck=checkable(e),d=isDone(e);
   const mvd=e.date!==e.orig,can=MOVABLE(e);
   const sh=shortOf(e),isS=isShort(e);
-  return`<li class="it${d?' done':''}${isS?' short':''}${ck?'':' info'}" style="--c:${c}"${can?` draggable="true" data-drag="${e.id}"`:''}>${ck?`<label class="cb" data-cb="${e.id}"><input type="checkbox" switch class="hsw" data-id="${e.id}" ${d?'checked':''} aria-label="${tl}: ${e.text.replace(/"/g,'')} abhaken"><span aria-hidden="true">${d?'✓':''}</span></label>`:'<span class="cb" aria-hidden="true">•</span>'}<div><div class="tag">${tl}${e.km?' · '+String(e.km).replace('.',',')+' km':''}${mvd?` <span class="mvt">· verschoben von ${fmtS(e.orig)}</span>`:''}</div><div class="t">${e.text}</div>${e.hint?`<div class="h">${e.hint}</div>`:''}${(e.type==='long'||e.type==='race')&&!d&&wxSoon(e.date)?`<div data-wx="${e.date}">${wxHTML(e.date)}</div>`:''}${e.type==='race'?'<button class="raceb" data-race>Renntag-Modus öffnen</button>':''}${isS?`<div class="kvd">✓ Kurzvariante: ${sh?sh.text:''}</div><div><button class="upg" data-full="${e.id}">Doch voll geschafft</button></div>`:''}${e.type==='exam'?`<button class="exb" data-xedit="${e.exKey}">Prüfung bearbeiten oder verschieben</button>`:''}<div class="acts">${d&&isRun(e)?logLine(e):''}${can?`<button class="mvb" data-mv="${e.id}"><svg aria-hidden="true"><use href="#i-move"/></svg>Verschieben</button>`:''}</div>${sh&&!d?`<details class="kvx"><summary>Nur Kurzvariante geschafft?</summary><div class="kvt">Kurzvariante: ${sh.text}. Zählt als erledigt, im Fortschritt zu 60 %.</div><label class="kv" style="--c:${c}"><input type="checkbox" switch class="hsw2" data-short="${e.id}" aria-label="Kurzvariante abhaken: ${sh.text}">Ja, Kurzvariante abhaken</label></details>`:''}</div></li>`}).join('')+(ev.some(e=>checkable(e))?'':(isOff(sel)?`<li class="it offit${offDone(sel)?' done':''}" style="--c:var(--teal)"><label class="cb"><input type="checkbox" switch class="osw" data-off="${sel}" ${offDone(sel)?'checked':''} aria-label="Dehnen am Off-Tag abhaken"><span aria-hidden="true">${offDone(sel)?'✓':''}</span></label><div><div class="tag">Off-Tag · zählt nicht zum Fortschritt</div><div class="t">Dehnen</div><button class="mvb" type="button" data-swap="${sel}"><svg aria-hidden="true"><use href="#i-move"/></svg>Mit anderem Tag tauschen</button></div></li>`:'')+`<li class="freeday${off?' isoff':''}">${off?'':'<p class="pfree">Frei, kein Training geplant. Gönn dir Erholung.</p>'}${stretchHTML(sel,1)}</li>`);const leg=ev.find(e=>e.type==='gym'&&e.text.startsWith('Beine'));const pp=ev.find(e=>e.type==='gym'&&/^(Push|Pull)/.test(e.text));$('legs').innerHTML=(leg?legsSummary(leg.wk):'')+(pp?kneeSummary(pp):'')}
+  return`<li class="it${d?' done':''}${isS?' short':''}${ck?'':' info'}" style="--c:${c}"${can?` draggable="true" data-drag="${e.id}"`:''}>${ck?`<label class="cb" data-cb="${e.id}"><input type="checkbox" switch class="hsw" data-id="${e.id}" ${d?'checked':''} aria-label="${tl}: ${e.text.replace(/"/g,'')} abhaken"><span aria-hidden="true">${d?'✓':''}</span></label>`:'<span class="cb" aria-hidden="true">•</span>'}<div><div class="tag">${tl}${e.km?' · '+String(e.km).replace('.',',')+' km':''}${mvd?` <span class="mvt">· verschoben von ${fmtS(e.orig)}</span>`:''}</div><div class="t">${e.text}</div>${e.hint?`<div class="h">${e.hint}</div>`:''}${wedHTML(e)}${(e.type==='long'||e.type==='race')&&!d&&wxSoon(e.date)?`<div data-wx="${e.date}">${wxHTML(e.date)}</div>`:''}${e.type==='race'?'<button class="raceb" data-race>Renntag-Modus öffnen</button>':''}${isS?`<div class="kvd">✓ Kurzvariante: ${sh?sh.text:''}</div><div><button class="upg" data-full="${e.id}">Doch voll geschafft</button></div>`:''}${e.type==='exam'?`<button class="exb" data-xedit="${e.exKey}">Prüfung bearbeiten oder verschieben</button>`:''}<div class="acts">${d&&isRun(e)?logLine(e):''}${can?`<button class="mvb" data-mv="${e.id}"><svg aria-hidden="true"><use href="#i-move"/></svg>Verschieben</button>`:''}</div>${sh&&!d?`<details class="kvx"><summary>Nur Kurzvariante geschafft?</summary><div class="kvt">Kurzvariante: ${sh.text}. Zählt als erledigt, im Fortschritt zu 60 %.</div><label class="kv" style="--c:${c}"><input type="checkbox" switch class="hsw2" data-short="${e.id}" aria-label="Kurzvariante abhaken: ${sh.text}">Ja, Kurzvariante abhaken</label></details>`:''}</div></li>`}).join('')+(ev.some(e=>checkable(e))?'':(isOff(sel)?`<li class="it offit${offDone(sel)?' done':''}" style="--c:var(--teal)"><label class="cb"><input type="checkbox" switch class="osw" data-off="${sel}" ${offDone(sel)?'checked':''} aria-label="Dehnen am Off-Tag abhaken"><span aria-hidden="true">${offDone(sel)?'✓':''}</span></label><div><div class="tag">Off-Tag · zählt nicht zum Fortschritt</div><div class="t">Dehnen</div><button class="mvb" type="button" data-swap="${sel}"><svg aria-hidden="true"><use href="#i-move"/></svg>Mit anderem Tag tauschen</button></div></li>`:'')+`<li class="freeday${off?' isoff':''}">${off?'':'<p class="pfree">Frei, kein Training geplant. Gönn dir Erholung.</p>'}${stretchHTML(sel,1)}</li>`);const leg=ev.find(e=>e.type==='gym'&&e.text.startsWith('Beine'));const pp=ev.find(e=>e.type==='gym'&&/^(Push|Pull)/.test(e.text));$('legs').innerHTML=(leg?legsSummary(leg.wk):'')+(pp?kneeSummary(pp):'')}
 const KEX=[{"id": "hfr", "name": "Hip Flexor Raises mit Kettlebell", "block": "knee", "frames": [{"H": [92, 80.0], "N": [92.0, 28.0], "hd": [92.0, 10.0], "KR": [101.7, 118.8], "AR": [107.2, 158.4], "TR": [120.2, 158.4], "ER": [87.1, 55.6], "WR": [84.9, 81.5], "KL": [92.0, 120.0], "AL": [92.0, 160.0], "TL": [105.0, 160.0], "EL": [88.1, 55.7], "WL": [86.3, 81.7]}, {"H": [92, 80.0], "N": [90.2, 28.0], "hd": [89.6, 10.0], "KR": [131.4, 73.1], "AR": [137.0, 112.7], "TR": [149.9, 111.5], "ER": [82.9, 55.1], "WR": [80.7, 81.0], "KL": [92.0, 120.0], "AL": [92.0, 160.0], "TL": [105.0, 160.0], "EL": [84.4, 55.4], "WL": [82.6, 81.4]}], "props": [["box", 62, 0, 40, 26], ["kb", "TR"]], "dose": ["2 × 10 je Seite, oben 2 s halten", "2 × 10 je Seite, oben 2 s halten", "2 × 10 je Seite, oben 2 s halten"], "cue": "Auf der Stufe stehen, Knie mit Gewicht am Fuß hochziehen.", "desc": "Stell dich mit einem Bein auf eine Stufe oder Erhöhung, das andere Bein hängt frei daneben. Häng eine leichte Kettlebell mit dem Griff über den Fuß des freien Beins, Fußspitze angezogen. Zieh das Knie kontrolliert so hoch wie möglich, halte oben 2 Sekunden und senk es langsam wieder ab. Zum Festhalten eine Hand an die Wand.", "tips": ["Aufrecht bleiben, nicht nach hinten lehnen.", "Fußspitze bleibt angezogen, damit die Kettlebell nicht rutscht.", "Leicht anfangen, 4–8 kg reichen. Die Hüftbeuger tragen beim Laufen jeden Schritt."], "hold": [0.5, 0.9], "trans": 0.7}, {"id": "petersen", "name": "Petersen Step-downs mit Kettlebell", "block": "knee", "frames": [{"H": [92, 82.0], "N": [92.0, 30.0], "hd": [92.0, 12.0], "KR": [92.0, 122.0], "AR": [92.0, 162.0], "TR": [105.0, 162.0], "ER": [108.1, 52.9], "WR": [114.8, 27.8], "KL": [108.9, 118.3], "AL": [115.9, 157.6], "TL": [128.9, 157.6], "EL": [106.0, 54.2], "WL": [114.9, 29.8]}, {"H": [86, 124.9], "N": [95.0, 73.7], "hd": [98.2, 56.0], "KR": [123.6, 138.6], "AR": [95.3, 166.9], "TR": [107.4, 162.0], "ER": [114.8, 93.5], "WR": [119.3, 67.9], "KL": [122.0, 142.4], "AL": [123.3, 182.4], "TL": [136.3, 183.5], "EL": [113.0, 95.1], "WL": [119.8, 70.0]}], "props": [["box", 60, 0, 52, 24], ["kb", "WR"]], "dose": ["2 × 8 je Seite, 3 s runter", "2 × 8 je Seite, 3 s runter", "2 × 8 je Seite, 3 s runter"], "cue": "Knie wandert über die Zehen nach vorn, Ferse des freien Beins tippt ab.", "desc": "Stell dich mit einem Fuß auf eine niedrige Stufe, die Kettlebell hältst du mit beiden Händen vor der Brust. Beug das Standbein langsam, sodass das Knie weit über die Zehen nach vorn wandert, und tipp mit der Ferse des freien Beins vor der Stufe kurz auf den Boden. Dann wieder hochdrücken.", "tips": ["Knie bleibt in Linie mit der zweiten Zehe, nicht nach innen.", "Becken bleibt waagerecht.", "Die Ferse des Standbeins darf sich leicht heben. Genau das trainiert die Knie-Belastbarkeit."], "hold": [0.5, 0.7], "trans": 0.9}, {"id": "slcalf", "name": "Einbeinige Wadenheber mit Kettlebell", "block": "knee", "frames": [{"H": [100, 90.1], "N": [101.8, 38.1], "hd": [102.4, 20.1], "KR": [100.0, 130.1], "AR": [100.0, 170.1], "TR": [111.5, 164.0], "ER": [101.8, 66.1], "WR": [101.8, 92.1], "KL": [108.3, 129.2], "AL": [72.1, 112.3], "TL": [85.1, 112.3], "EL": [106.7, 65.7], "WL": [123.4, 85.6]}, {"H": [100, 75.3], "N": [100.0, 23.3], "hd": [100.0, 5.3], "KR": [100.0, 115.3], "AR": [100.0, 155.3], "TR": [109.7, 164.0], "ER": [100.0, 51.3], "WR": [100.0, 77.3], "KL": [108.3, 114.4], "AL": [72.1, 97.5], "TL": [85.1, 97.5], "EL": [104.9, 50.9], "WL": [121.6, 70.8]}], "props": [["box", 104, 0, 52, 22], ["kb", "WR"]], "dose": ["2 × 12 je Seite", "2 × 12 je Seite", "2 × 12 je Seite"], "cue": "Ferse tief unter die Kante, dann ganz hoch auf den Ballen.", "desc": "Stell dich mit dem Vorfuß eines Beins auf die Kante einer Stufe, das andere Bein ist angewinkelt. Halte die Kettlebell auf der gleichen Seite, mit der anderen Hand an der Wand festhalten. Lass die Ferse langsam unter die Kante sinken, dann drück dich ganz hoch auf den Ballen und halte kurz.", "tips": ["Knie gestreckt, aber nicht durchgedrückt.", "3 Sekunden runter, 1 Sekunde oben halten.", "Starke Waden entlasten Knie und Achillessehne beim Laufen."], "hold": [0.7, 0.8], "trans": 0.9}, {"id": "sissy", "name": "Assisted Sissy Squats", "block": "knee", "frames": [{"H": [88, 106.0], "N": [88.0, 54.0], "hd": [88.0, 36.0], "KR": [88.0, 146.0], "AR": [88.0, 186.0], "TR": [101.0, 186.0], "ER": [107.8, 73.8], "WR": [127.1, 91.2], "KL": [90.1, 145.9], "AL": [92.2, 185.9], "TL": [105.2, 185.9], "EL": [106.7, 74.8], "WL": [125.4, 92.9]}, {"H": [88, 123.4], "N": [70.2, 74.5], "hd": [64.1, 57.6], "KR": [120.8, 146.3], "AR": [92.5, 174.6], "TR": [100.5, 184.9], "ER": [98.2, 74.5], "WR": [124.2, 74.5], "KL": [119.9, 147.5], "AL": [91.7, 175.8], "TL": [99.7, 186.0], "EL": [98.1, 76.5], "WL": [124.1, 77.4]}], "props": [["pole", 127]], "dose": ["2 × 8", "2 × 8", "2 × 8"], "cue": "An einer Stange festhalten, Knie weit nach vorn, Körper bleibt eine Linie.", "desc": "Halte dich an einer Stange, einem Türrahmen oder einem Rack fest. Geh auf die Ballen und schieb die Knie langsam weit nach vorn und unten, während du dich nach hinten lehnst. Hüfte, Oberkörper und Kopf bleiben in einer Linie mit den Oberschenkeln. Nur so tief, wie es gut geht, dann kontrolliert zurück.", "tips": ["Hüfte nicht nach hinten schieben, sie bleibt gestreckt.", "Die Hände sichern nur, die Arbeit machen die Oberschenkel.", "Anfangs nur ein Stück tief gehen und mit der Zeit steigern."], "hold": [0.5, 0.8], "trans": 1.0}, {"id": "wallsit", "name": "Wall Sit halten", "block": "knee", "frames": [{"H": [76, 144.6], "N": [76.0, 92.6], "hd": [76.0, 74.6], "KR": [116.0, 144.6], "AR": [116.0, 184.6], "TR": [129.0, 184.6], "ER": [90.0, 116.9], "WR": [103.0, 94.3], "KL": [116.0, 146.0], "AL": [116.0, 186.0], "TL": [129.0, 186.0], "EL": [87.8, 118.0], "WL": [102.7, 96.7]}], "props": [["wall", 70]], "dose": ["2 × 45 s", "2 × 45 s", "2 × 45 s"], "cue": "Rücken an der Wand, Knie etwa rechter Winkel, halten.", "desc": "Lehn dich mit dem Rücken an eine Wand und geh mit den Füßen etwa einen halben Meter nach vorn. Rutsch an der Wand nach unten, bis die Knie ungefähr im rechten Winkel sind. Halte die Position ruhig, gleichmäßig atmen.", "tips": ["Knie über den Fersen, nicht über die Zehen hinaus.", "Gewicht gleichmäßig auf beiden Füßen.", "Isometrisch halten ist oft schmerzarm und stärkt die Sehne unter der Kniescheibe."], "hold": [1.5], "trans": 0.7}, {"id": "wallext", "name": "Wall Sit mit Beinstrecken", "block": "knee", "frames": [{"H": [76, 144.6], "N": [76.0, 92.6], "hd": [76.0, 74.6], "KR": [116.0, 144.6], "AR": [116.0, 184.6], "TR": [129.0, 184.6], "ER": [90.0, 116.9], "WR": [103.0, 94.3], "KL": [116.0, 146.0], "AL": [116.0, 186.0], "TL": [129.0, 186.0], "EL": [87.8, 118.0], "WL": [102.7, 96.7]}, {"H": [76, 144.6], "N": [76.0, 92.6], "hd": [76.0, 74.6], "KR": [116.0, 144.6], "AR": [155.8, 148.1], "TR": [158.1, 135.3], "ER": [90.0, 116.9], "WR": [103.0, 94.3], "KL": [116.0, 146.0], "AL": [116.0, 186.0], "TL": [129.0, 186.0], "EL": [87.8, 118.0], "WL": [102.7, 96.7]}], "props": [["wall", 70]], "dose": ["2 × 8 je Seite, 3 s halten", "2 × 8 je Seite, 3 s halten", "2 × 8 je Seite, 3 s halten"], "cue": "Im Wall Sit ein Bein strecken, halten, abstellen.", "desc": "Geh in den Wall Sit, Knie etwa im rechten Winkel. Streck ein Bein langsam nach vorn, bis es gerade ist, halte es 3 Sekunden und stell es wieder ab. Dann das andere Bein. Das Standbein trägt dabei das ganze Gewicht.", "tips": ["Rücken bleibt an der Wand, Höhe bleibt gleich.", "Oberschenkel des gestreckten Beins bleibt auf Höhe.", "Wird es zu schwer: etwas weniger tief an der Wand sitzen."], "hold": [0.7, 1.0], "trans": 0.8}];
 function kneeFor(e){const n=e.wk||1;let s=n*9301+49297;const r=()=>(s=(s*233280+1)%2147483647)/2147483647;const idx=[0,1,2,3,4,5];for(let i=5;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
  const pull=/^Pull/.test(e.text);return(pull?idx.slice(3):idx.slice(0,3)).map(i=>KEX[i])}
@@ -1513,7 +1694,7 @@ function weekv(){const e0=selWk()?{wk:selWk()}:null;if(!e0){$('week').innerHTML=
  const n=e0.wk,m=add(START,(n-1)*7);let kmDone=0;
  const rows=[0,1,2,3,4,5,6].map(k=>{const s=add(m,k),ev=(EV[s]||[]).filter(e=>e.type!=='rest');ev.forEach(e=>{if(isDone(e)&&e.km)kmDone+=e.km});
   const ck=ev.filter(checkable),dn=ck.filter(isDone).length;
-  return`<button class="wrow${s===sel?' sel':''}${s===today?' tdy':''}" data-d="${s}"><span class="wd">${DOWS[k]} ${pd(s).getDate()}.</span><span class="wt">${ev.length?ev.map(e=>e.type==='gym'?e.text.split(',')[0]:e.km?e.km+' km '+(e.type==='club'?'Club':e.type==='long'?'lang':e.type==='opt'?'opt.':e.type==='race'?'Rennen':'Lauf'):T[e.type][0]).join(' · '):(k===5?'Ruhetag':'frei')}</span><span class="ws">${ck.length?dn+'/'+ck.length:''}</span></button>`}).join('');
+  return`<button class="wrow${s===sel?' sel':''}${s===today?' tdy':''}" data-d="${s}"><span class="wd">${DOWS[k]} ${pd(s).getDate()}.</span><span class="wt">${ev.length?ev.map(e=>e.type==='gym'?e.text.split(',')[0]:e.km?fkm(e.km)+' km '+(e.type==='club'?(e.track?'Track':'Club'):e.type==='long'?'lang':e.type==='opt'?'opt.':e.type==='race'?'Rennen':'Lauf'):T[e.type][0]).join(' · '):(k===5?'Ruhetag':'frei')}</span><span class="ws">${ck.length?dn+'/'+ck.length:''}</span></button>`}).join('');
  const goal=WEEKKM[n-1];
  $('week').innerHTML=`<h3>Woche ${n} von 22${LIGHT.includes(n)&&n<21?' · leichte Woche':''}</h3><div class="meta">${PH(n)} · ${Math.round(kmDone)} von ${Math.round(goal)} km</div><div class="kmbar"><i style="width:${Math.min(100,kmDone/goal*100)}%"></i></div>${rows}`}
 const REGURL='https://atoshalbmarathon.tsg78-hd.de/ihre-anmeldung/';
@@ -1565,7 +1746,7 @@ function diaryv(){const s=stats();const wk=Math.min(22,Math.max(1,Math.floor(Mat
  const sortbar=logs.length>1?`<div class="sortr" role="group" aria-label="Läufe sortieren">${SO.map(([k,t])=>`<button data-sort="${k}" aria-pressed="${so===k}">${t}</button>`).join('')}</div>`:'';
  const dots=f=>`<span class="dots" aria-label="Gefühl ${f} von 5">${[1,2,3,4,5].map(i=>`<i class="${i<=f?'on':''}"></i>`).join('')}</span>`;
  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const runs=logs.map(e=>{const l=LOG(e.id);const meta=[l.at?(l.sid?'Gestartet ':'Eingetragen ')+fdt(l.at):'',l.temp!=null?ftemp(l.temp):(l.lat!=null?'Temperatur folgt':''),l.elev!=null?l.elev+' Hm':'',l.hr!=null?'Ø '+l.hr+' bpm':''].filter(Boolean).join(' · ');return`<li><div class="rh"><b>${fmt(e.date)}</b><span>${T[e.type][0]}</span></div>${meta?`<div class="rm">${meta}</div>`:''}
+ const runs=logs.map(e=>{const l=LOG(e.id);const meta=[l.at?(l.sid?'Gestartet ':'Eingetragen ')+fdt(l.at):'',l.temp!=null?ftemp(l.temp):(l.lat!=null?'Temperatur folgt':''),l.elev!=null?l.elev+' Hm':'',l.hr!=null?'Ø '+l.hr+' bpm':''].filter(Boolean).join(' · ');return`<li><div class="rh"><b>${fmt(e.date)}</b><span>${e.track?'Track':T[e.type][0]}</span></div>${meta?`<div class="rm">${meta}</div>`:''}
   <dl><div><dt>Distanz</dt><dd>${fkm(l.km)} km</dd></div><div><dt>Zeit</dt><dd>${l.sec?fdur(l.sec):'–'}</dd></div><div><dt>Pace</dt><dd>${fpace(l.km,l.sec)}</dd></div><div><dt>Gefühl</dt><dd>${l.feel?dots(l.feel):'–'}</dd></div></dl>
   ${l.note?`<p class="nt">${esc(l.note)}</p>`:''}${l.sid&&/^\d+$/.test(l.sid)?`<a class="vos" href="https://www.strava.com/activities/${l.sid}" target="_blank" rel="noopener">View on Strava</a>`:''}<button class="lg ed" data-log="${e.id}">bearbeiten</button></li>`}).join('');
  $('diary').innerHTML=`<h2>Lauftagebuch</h2>
@@ -1764,7 +1945,7 @@ let noClick=0;
  window.lpCancel=lpCancel})();
 function showPop(tile){const s=tile.dataset.d;const ev=(EV[s]||[]).filter(e=>e.type!=='rest');const pop=$('pop');
  const st=e=>!checkable(e)?['•','']:isDone(e)?['✓','ok']:(s<today&&e.type!=='opt')?['✕','miss']:['○',''];
- pop.innerHTML=`<h4>${fmt(s)}</h4>${ev.length?`<ul>${ev.map(e=>{const[a,c]=st(e);return`<li><span class="s ${c}">${a}</span><span>${e.text}<small>${T[e.type][0]}${e.km?' · '+fkm(akm(e))+' km':''}${isShort(e)?' · Kurzvariante':''}${e.date!==e.orig?' · verschoben':''}</small></span></li>`}).join('')}</ul>`:'<p style="margin:0;color:var(--mute)">Nichts geplant. Ruhetag.</p>'}<button class="open" data-popopen="${s}">Tag öffnen</button>`;
+ pop.innerHTML=`<h4>${fmt(s)}</h4>${ev.length?`<ul>${ev.map(e=>{const[a,c]=st(e);return`<li><span class="s ${c}">${a}</span><span>${e.text}<small>${e.track?'Track':T[e.type][0]}${e.km?' · '+fkm(akm(e))+' km':''}${isShort(e)?' · Kurzvariante':''}${e.date!==e.orig?' · verschoben':''}</small></span></li>`}).join('')}</ul>`:'<p style="margin:0;color:var(--mute)">Nichts geplant. Ruhetag.</p>'}<button class="open" data-popopen="${s}">Tag öffnen</button>`;
  pop.hidden=false;const r=tile.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
  let x=r.left+r.width/2-pw/2;x=Math.max(8,Math.min(innerWidth-pw-8,x));let y=r.top-ph-8;if(y<8)y=Math.min(innerHeight-ph-8,r.bottom+8);
  pop.style.left=x+'px';pop.style.top=y+'px'}
@@ -1856,7 +2037,7 @@ function repHTML(n){const w=wkData(n),p=n>1?wkData(n-1):null;
  if(w.opt)good.push(w.opt===1?'Optionalen Zusatzlauf gemacht.':`${w.opt} optionale Zusatzläufe gemacht.`);
  if(w.gym&&w.gymDn===w.gym)good.push('Alle Gym-Einheiten erledigt, das schützt Knie und Hüfte.');
  if(w.offs&&w.offDn===w.offs)good.push('An allen Off-Tagen gedehnt.');
- if(w.miss.length)bad.push('Verpasst: '+w.miss.map(e=>DOWS[(pd(e.date).getDay()+6)%7]+' '+(e.type==='gym'?e.text.split(',')[0]:e.km+' km '+T[e.type][0].replace('Langer Lauf','lang').replace('HOAM Running Club','Club'))).join(', ')+'.');
+ if(w.miss.length)bad.push('Verpasst: '+w.miss.map(e=>DOWS[(pd(e.date).getDay()+6)%7]+' '+(e.type==='gym'?e.text.split(',')[0]:e.km+' km '+(e.track?'Track':T[e.type][0].replace('Langer Lauf','lang').replace('HOAM Running Club','Club')))).join(', ')+'.');
  if(w.lg&&!w.lgKm)bad.push('Der lange Lauf fehlt. Er bringt dich am meisten Richtung 21,1 km.');
  if(w.plan&&ratio<.8&&w.any)bad.push(`Nur ${Math.round(ratio*100)} % des geplanten Umfangs gelaufen.`);
  const over=w.plan&&ratio>1.15&&(!p||!p.km||w.km>p.km*1.15);
@@ -1882,7 +2063,7 @@ function repHTML(n){const w=wkData(n),p=n>1?wkData(n-1):null;
  else tips.push('Gönn dir nach dem Rennen eine Woche mit nur kurzen, lockeren Läufen oder Spaziergängen. Und dann: Was ist das nächste Ziel?');
  const li=a=>a.map(x=>`<li>${x}</li>`).join('');
  let next='';if(nx){const its=ITEMS.filter(e=>e.wk===nx);const lg=its.find(e=>e.type==='long')||its.find(e=>e.type==='race');
-  const key=[];if(lg)key.push((lg.type==='race'?'Rennen: ':'Langer Lauf: ')+lg.text);if(its.some(e=>e.type==='club'))key.push('Club');if(PLYO.includes(nx))key.push('Plyo im Leg Day');
+  const key=[];if(lg)key.push((lg.type==='race'?'Rennen: ':'Langer Lauf: ')+lg.text);{const cl=its.find(e=>e.type==='club');if(cl)key.push(cl.track?'Track':'Club oder Track')}if(PLYO.includes(nx))key.push('Plyo im Leg Day');
   next=`<div class="rnx"><b>Woche ${nx} · ${PH(nx)}</b>ca. ${Math.round(WEEKKM[nx-1])} km${key.length?' · '+key.join(' · '):''}</div>`}
  return`<div class="rtiles">${tiles}</div>
  <div class="rbars" aria-label="Kilometer der letzten Wochen">${barH}</div><p class="rbl"><i class="k1"></i>gelaufen <i class="k2"></i>geplant</p>

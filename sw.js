@@ -1,5 +1,5 @@
 // Offline-Cache. Bei jeder Änderung an der App VERSION hochzählen.
-const VERSION = 'hm27-v60';
+const VERSION = 'hm27-v62';
 // Ohne diese Dateien startet die App offline nicht
 const CORE = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'supabase.js'];
 // Schön zu haben: fehlt eine davon, wird der Cache trotzdem angelegt

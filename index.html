@@ -1181,6 +1181,50 @@ dialog.tcd::backdrop{background:var(--paper)}
 .tctab th{font-family:var(--F);font-stretch:58%;text-transform:uppercase;letter-spacing:.05em;font-size:13px;color:var(--red);text-align:left;border-bottom:2px solid var(--navy);padding:6px 4px}
 .tctab td{border-bottom:1px solid var(--line);padding:7px 4px;font-size:15px}
 .tcn{margin:0;color:var(--mute);font-size:14px;text-align:center}
+/* v63: no glyph symbols - everything drawn */
+.ckm{display:none;width:42%;height:22%;border-left:3px solid currentColor;border-bottom:3px solid currentColor;transform:translateY(-18%) rotate(-45deg)}
+/* v63: track coach follow-up */
+.tcv{position:relative;cursor:pointer;display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tcv input{position:absolute;opacity:0;width:1px;height:1px}
+.tvb{flex:none;width:26px;height:26px;border:2px solid var(--navy);display:grid;place-items:center;color:var(--onnavy);margin-top:1px}
+.tcv input:checked+.tvb{background:var(--navy)}.tcv input:checked+.tvb .ckm{display:block}
+.tcv input:focus-visible+.tvb{outline:3px solid var(--red);outline-offset:2px}
+.tvt{display:flex;flex-direction:column;gap:2px}.tvt b{font-family:var(--F);font-stretch:58%;text-transform:uppercase;letter-spacing:.04em;font-size:16px;color:var(--navy)}
+.tcv small{font-weight:400;font-size:13px;color:var(--mute);line-height:1.4}
+.tctones{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14px}
+.tctones dt{font-family:var(--F);font-stretch:58%;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--red);font-size:13px;padding-top:1px}
+.tctones dd{margin:0;color:var(--ink)}
+.tcw .row.one{grid-template-columns:1fr}
+.trknext{margin:8px 0 4px;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.trkdone+.trkdone{margin-top:4px}
+.ltrk{border:2px solid var(--navy);background:var(--wash);padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ltrk b{display:block;font-family:var(--F);font-stretch:58%;text-transform:uppercase;letter-spacing:.04em;color:var(--red);font-size:13px}
+.ltrk .warn{color:var(--red);font-weight:600}.ltrk .hint{color:var(--mute)}
+.wedc .lnk,.it .lnk{background:none;border:0;padding:4px 0;color:var(--navy);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rcl input:checked~.bx{background:var(--navy)!important;border-color:var(--navy)!important;color:var(--onnavy)!important}
+/* v64: krank */
+.sickli{list-style:none}
+.sickc{border:2px solid var(--red);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.sickc b{font-family:var(--F);font-stretch:58%;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:18px;color:var(--red)}
+.sickc p{margin:0;font-size:14px;line-height:1.45}
+.sickc.ramp{border-color:var(--navy)}.sickc.ramp b{color:var(--navy)}
+.sickc .dbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.sickc .xbtn{align-self:flex-start}
+.sickl{color:var(--mute)!important;font-weight:500!important;font-size:13.5px!important}
+.skopts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.skopts button{text-align:left;border:2px solid var(--navy);background:var(--paper);color:var(--ink);padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.skopts button b{font-family:var(--F);font-stretch:58%;text-transform:uppercase;letter-spacing:.04em;font-size:17px;color:var(--navy)}
+.skopts button span{font-size:13.5px;line-height:1.4;color:var(--mute)}
+.skopts button[aria-pressed=true]{background:var(--navy);box-shadow:var(--hard)}
+.skopts button[aria-pressed=true] b,.skopts button[aria-pressed=true] span{color:var(--onnavy)}
+.sknote{font-size:13px;color:var(--mute);margin-top:12px}
+#skdlg label{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.pn .day.st-sick{background:repeating-linear-gradient(135deg,var(--paper) 0 6px,var(--wash) 6px 12px)}
+.pn .day.st-sick .d{color:var(--mute)!important}
+.leg2 .L-sick{background:repeating-linear-gradient(135deg,var(--paper) 0 3px,var(--line) 3px 6px)}
+.wsk{font-style:normal;font-weight:700;color:var(--red)}
+.it.info .tag{color:var(--mute)}
+.sickl{background:none!important;border:0!important;box-shadow:none!important;padding:2px 0!important;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;font-family:inherit!important;text-transform:none!important;letter-spacing:0!important}
 </style>
 </head>
 <body><div class="sbar" aria-hidden="true"></div>
@@ -1271,6 +1315,7 @@ dialog.tcd::backdrop{background:var(--paper)}
       <span><i class="sw L-miss"></i>verpasst</span>
       <span><i class="sw"></i>geplant</span>
       <span><i class="sw L-odone"></i>Off-Tag gedehnt</span>
+      <span><i class="sw L-sick"></i>krank</span>
       <span><i class="sw L-ski"></i>Ski</span>
       <span><i class="sw L-exam"></i>Prüfung</span>
       <span><i class="sw L-race"></i>Rennen</span>
@@ -1318,6 +1363,17 @@ dialog.tcd::backdrop{background:var(--paper)}
 <div class="row"><button class="b pri" type="button" id="repok">Weiter geht’s</button></div>
 </form></dialog>
 <dialog id="tcdlg" class="tcd" aria-label="Track-Coach"><div class="tcw" id="tcb"></div><div class="tclock" id="tclock" hidden></div></dialog>
+<dialog id="skdlg"><form class="dlg" method="dialog">
+<h2>Krank melden</h2>
+<p>Die App nimmt die Einheiten raus, solange du krank bist, und baut dich danach mit lockeren, kürzeren Einheiten wieder auf. Nichts davon zählt als verpasst.</p>
+<label>Krank seit<input type="date" id="skfrom"></label>
+<div class="skopts" role="group" aria-label="Wie krank?">
+<button type="button" data-skm="light" aria-pressed="false"><b>Leicht erkältet</b><span>Nur Symptome über dem Hals, zum Beispiel Schnupfen oder leichtes Halskratzen. Lockeres Training ist freiwillig.</span></button>
+<button type="button" data-skm="rest" aria-pressed="true"><b>Richtig krank</b><span>Fieber, Gliederschmerzen, Husten oder Beschwerden unterhalb des Halses. Komplette Pause.</span></button>
+</div>
+<p class="sknote">Faustregel: Bei Fieber oder Beschwerden unterhalb des Halses kein Sport. Nach Fieber mindestens einen Tag fieberfrei abwarten. Bei starken oder lang anhaltenden Beschwerden lieber zum Arzt.</p>
+<div class="row"><button class="b pri" type="button" data-skgo>Krank melden</button><button class="b" type="button" data-skx>Abbrechen</button></div>
+</form></dialog>
 <dialog id="swdlg"><form class="dlg" id="swform">
 <h2>Dehntag tauschen</h2><p id="swp"></p>
 <div class="swl" id="swl" role="group" aria-label="Tag zum Tauschen"></div>
@@ -1328,7 +1384,7 @@ dialog.tcd::backdrop{background:var(--paper)}
 <div class="seg" role="group" aria-label="Eingabe"><button type="button" data-mode="time" aria-pressed="true">Zeit eingeben</button><button type="button" data-mode="pace" aria-pressed="false">Pace eingeben</button></div>
 <div class="two"><label>Distanz (km)<input id="lkm" inputmode="decimal" autocomplete="off" required></label>
 <label><span id="tlab">Zeit</span><span class="tm"><input id="lmin" inputmode="numeric" placeholder="Min" aria-label="Minuten" autocomplete="off"> : <input id="lsec" inputmode="numeric" placeholder="Sek" aria-label="Sekunden" autocomplete="off"></span></label></div>
-<div class="calc" id="lpace">Pace: –</div>
+<div class="calc" id="lpace">Pace: –</div><div class="ltrk" id="ltrk" hidden></div>
 <fieldset class="feel"><legend>Wie hat es sich angefühlt?</legend><div class="feelr" id="feelr">
 <button type="button" data-feel="1"><b>1</b>sehr zäh</button><button type="button" data-feel="2"><b>2</b>zäh</button><button type="button" data-feel="3"><b>3</b>okay</button><button type="button" data-feel="4"><b>4</b>gut</button><button type="button" data-feel="5"><b>5</b>sehr gut</button></div></fieldset>
 <div class="wx"><label>Temperatur draußen (°C)<input id="ltemp" inputmode="decimal" autocomplete="off" placeholder="–"></label><span class="wxs" id="lwx"></span></div>
@@ -1431,14 +1487,17 @@ function wedSet(id,patch){const cur=state.done['wed:'+id];const base=cur&&cur.v?
  if(n.mode==='track'){const d=trkDef();n.fast=n.fast||d.fast;n.jog=n.jog||d.jog;n.reps=n.reps||d.reps;ui.trk={fast:n.fast,jog:n.jog,reps:n.reps};saveUi()}
  state.done['wed:'+id]=n;save();render()}
 function wedHTML(e){if(e.type!=='club')return'';const w=e.track;
- if(isDone(e)){const r=state.done['trk:'+e.id];return r&&r.v&&r.splits&&r.splits.length?`<div class="trkdone"><b>Splits ${r.fast} m</b>${r.splits.map(s=>mmss(s[0])).join(' · ')}</div>`:''}
+ const r=state.done['trk:'+e.id],has=r&&r.v&&r.splits&&r.splits.length;
+ const spl=has?`<div class="trkdone"><b>Rundenzeiten ${r.splits.length} × ${r.fast} m</b>${r.splits.map(s=>mmss(s[0])).join(' · ')}</div>`:'';
+ if(isDone(e)){const l=LOG(e.id);return spl+(l&&l.wu&&l.wu.km>0?`<div class="trkdone"><b>Ein- und Auslaufen</b>${fkm(l.wu.km)} km${l.wu.sec?' · '+mmss(l.wu.sec/l.wu.km)+'/km':''}</div>`:'')}
+ if(has)return spl+`<p class="trknext">Lauf dich jetzt locker aus. Danach abhaken und Gesamtstrecke und Ø Pace aus Strava eintragen, dann rechnet die App Ein- und Auslaufen heraus.</p><button type="button" class="lnk" data-tco="${e.id}">Track-Coach neu starten</button>`;
  const chips=(k,arr,cur)=>arr.map(v=>`<button type="button" data-wedk="${k}" data-wid="${e.id}" data-v="${v}" aria-pressed="${v===cur}">${v}</button>`).join('');
  return`<div class="wedc"><div class="wseg" role="group" aria-label="Mittwochstraining"><button type="button" data-wedm="club" data-wid="${e.id}" aria-pressed="${!w}">Run Club</button><button type="button" data-wedm="track" data-wid="${e.id}" aria-pressed="${!!w}">Track</button></div>
  ${w?`<div class="trk"><div class="trkr"><span>Schnell (m)</span><div class="trkc">${chips('fast',TRK.fast,w.fast)}</div></div>
  <div class="trkr"><span>Traben (m)</span><div class="trkc">${chips('jog',TRK.jog,w.jog)}</div></div>
  <div class="trkr"><span>Wiederholungen</span><div class="trks"><button type="button" data-wedr="-1" data-wid="${e.id}" aria-label="Eine Wiederholung weniger"${w.reps<=TRK.min?' disabled':''}>−</button><b>${w.reps}</b><button type="button" data-wedr="1" data-wid="${e.id}" aria-label="Eine Wiederholung mehr"${w.reps>=TRK.max?' disabled':''}>+</button></div></div>
  <p class="trksum">${w.reps} × ${w.fast} m = ${fkm(w.reps*w.fast/1000)} km schnell · insgesamt ca. ${fkm(w.km)} km mit Ein- und Auslaufen</p>
- <button type="button" class="b pri tco" data-tco="${e.id}">▶ Track-Coach starten</button></div>`:''}</div>`}
+ <button type="button" class="b pri tco" data-tco="${e.id}">Track-Coach starten</button></div>`:''}</div>`}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-wedm],[data-wedk],[data-wedr]');if(!b)return;const id=b.dataset.wid;
  if(b.dataset.wedm){wedSet(id,{mode:b.dataset.wedm});return}
  const s=state.done['wed:'+id]||{};if(b.dataset.wedk){wedSet(id,{mode:'track',[b.dataset.wedk]:+b.dataset.v});return}
@@ -1449,9 +1508,9 @@ const tcDefFs=m=>Math.max(15,Math.round(m*.27/5)*5),tcDefJs=m=>Math.max(15,Math.
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+pad(s%60)};
 const sayT=s=>{s=Math.round(s);const m=Math.floor(s/60),r=s%60;return m?(m===1?'eine Minute':m+' Minuten')+(r?' '+r:''):r+' Sekunden'};
 function gdist(a,b){const R=6371e3,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r;const x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
-function tcBeep(kind){try{if(!tcAC)return;const t=tcAC.currentTime;const seq=kind==='go'?[[1320,.45]]:kind==='jog'?[[700,.18],[470,.3]]:kind==='end'?[[880,.15],[1100,.15],[1320,.5]]:[[880,.12]];let o=t;
+function tcBeep(kind){try{if(!tcAC)return;const t=tcAC.currentTime;const seq=kind==='go'?[[1320,.45]]:kind==='last'?[[1320,.3],[1320,.45]]:kind==='jog'?[[700,.18],[470,.3]]:kind==='end'?[[880,.15],[1100,.15],[1320,.5]]:[[880,.12]];let o=t;
  for(const[f,d]of seq){const g=tcAC.createGain(),os=tcAC.createOscillator();os.type='sine';os.frequency.value=f;g.gain.setValueAtTime(0,o);g.gain.linearRampToValueAtTime(.55,o+.01);g.gain.setValueAtTime(.55,o+d-.04);g.gain.linearRampToValueAtTime(0,o+d);os.connect(g).connect(tcAC.destination);os.start(o);os.stop(o+d+.02);o+=d+.06}}catch(e){}}
-function tcSay(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function tcSay(txt,force){if(!force&&!ui.tcv)return;try{const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 async function tcWake(){try{if(navigator.wakeLock&&!document.hidden)tcWL=await navigator.wakeLock.request('screen')}catch(e){tcWL=null}}
 function tcGps(on){if(!on){if(tcWatch!==null)try{navigator.geolocation.clearWatch(tcWatch)}catch(e){}tcWatch=null;return}
  if(tcWatch!==null||!navigator.geolocation)return;TC.acc=null;TC.prev=null;
@@ -1470,7 +1529,9 @@ function tcSetup(){const{w,mode}=TC;const tm=mode==='time';
  <div class="wseg tcm" role="group" aria-label="Steuerung"><button type="button" data-tcm="gps" aria-pressed="${!tm}">Nach Strecke</button><button type="button" data-tcm="time" aria-pressed="${tm}">Nach Zeit</button></div>
  ${tm?`<div class="tcrow"><span>Schnell</span>${st('fs',TC.fs)}<small>≈ ${mmss(TC.fs/w.fast*1000)}/km</small></div><div class="tcrow"><span>Traben</span>${st('js',TC.js)}<small>≈ ${mmss(TC.js/w.jog*1000)}/km</small></div>`
   :`<p class="tcgps" id="tcgps"></p>`}
- <ul class="tchow"><li>Ansagen und Töne kommen über die Kopfhörer. Deine Musik läuft weiter und wird bei Ansagen kurz leiser.</li><li>Stummschalter am iPhone aus, sonst hörst du die Töne nicht. Mit „Ton testen“ prüfst du das.</li><li>Der Bildschirm bleibt an. Tipp beim Laufen auf „Sperren“, dann kann in der Hosentasche nichts versehentlich gedrückt werden.</li><li>Nicht die Seitentaste drücken: Dann schläft das iPhone ein und der Coach hält an.</li></ul>
+ <label class="tcv"><input type="checkbox" data-tcv ${ui.tcv?'checked':''}><span class="tvb" aria-hidden="true"><span class="ckm"></span></span><span class="tvt"><b>Sprachansagen</b><small>Aus: nur Töne, deine Musik läuft ungestört weiter. An: iOS hält die Musik für die Ansage kurz an.</small></span></label>
+ <dl class="tctones"><dt>1 langer hoher Ton</dt><dd>Los, schnell laufen</dd><dt>2 lange hohe Töne</dt><dd>Los, letzte Wiederholung</dd><dt>2 fallende Töne</dt><dd>Traben</dd><dt>3 kurze Töne</dt><dd>Noch 3 Sekunden bis zum Wechsel</dd><dt>3 steigende Töne</dt><dd>Alle Wiederholungen geschafft</dd></dl>
+ <ul class="tchow"><li>Töne und Ansagen kommen über die Kopfhörer.</li><li>Stummschalter am iPhone aus, sonst hörst du die Töne nicht. Mit „Ton testen“ prüfst du das.</li><li>Der Bildschirm bleibt an. Tipp beim Laufen auf „Sperren“, dann kann in der Hosentasche nichts versehentlich gedrückt werden.</li><li>Nicht die Seitentaste drücken: Dann schläft das iPhone ein und der Coach hält an.</li></ul>
  <div class="row"><button class="b" type="button" data-tctest>Ton testen</button><button class="b pri" type="button" data-tcgo id="tcgo">Start</button></div>
  <button class="xbtn tcx" type="button" data-tcx>Schließen</button>`;tcSetupGps()}
 function tcSetupGps(){if(TC.run)return;const g=$('tcgps'),b=$('tcgo');if(!g||!b)return;const ok=TC.acc!=null&&TC.acc<=30;
@@ -1478,16 +1539,16 @@ function tcSetupGps(){if(TC.run)return;const g=$('tcgps'),b=$('tcgo');if(!g||!b)
  b.disabled=!ok}
 function tcPhases(){const{w}=TC;const P=[];for(let i=1;i<=w.reps;i++){P.push({k:'fast',i});if(i<w.reps)P.push({k:'jog',i})}return P}
 function tcStart(){try{tcAC=tcAC||new (window.AudioContext||window.webkitAudioContext)();tcAC.resume()}catch(e){}
- tcSay('Los gehts in fünf Sekunden');tcWake();
- Object.assign(TC,{run:true,paused:false,P:tcPhases(),idx:-1,ph:null,splits:[],pd:0,t0:performance.now(),pt0:0,pau:0,last:null,missed:false,cd:5,lock:false});
+ if(ui.tcv)tcSay('Los gehts in fünf Sekunden');tcWake();
+ Object.assign(TC,{run:true,paused:false,P:tcPhases(),idx:-1,ph:null,splits:[],jogs:[],pd:0,t0:performance.now(),pt0:0,pau:0,last:null,missed:false,cd:5,lock:false});
  tcRunUI();clearInterval(tcInt);tcInt=setInterval(tcTick,200)}
 function tcTarget(p){return TC.mode==='gps'?(p.k==='fast'?TC.w.fast:TC.w.jog):(p.k==='fast'?TC.fs:TC.js)}
 function tcNext(){const{w}=TC;const now=performance.now();
- if(TC.ph&&TC.ph.k==='fast'){TC.splits.push([(now-TC.pt0-TC.pau)/1000,TC.mode==='gps'?TC.pd:w.fast])}
+ if(TC.ph){const rec=[(now-TC.pt0-TC.pau)/1000,TC.mode==='gps'?TC.pd:(TC.ph.k==='fast'?w.fast:w.jog)];(TC.ph.k==='fast'?TC.splits:TC.jogs).push(rec);tcSave(false)}
  TC.idx++;if(TC.idx>=TC.P.length){tcFinish();return}
  TC.ph=TC.P[TC.idx];TC.pt0=now;TC.pau=0;TC.pd=0;TC.last=null;
  const p=TC.ph,tg=tcTarget(p),gps=TC.mode==='gps';
- if(p.k==='fast'){tcBeep('go');tcSay((p.i===w.reps?'Letzte Wiederholung! ':'Los! '+p.i+'. von '+w.reps+'. ')+(gps?tg+' Meter schnell':sayT(tg)+' schnell'))}
+ if(p.k==='fast'){tcBeep(p.i===w.reps?'last':'go');tcSay((p.i===w.reps?'Letzte Wiederholung! ':'Los! '+p.i+'. von '+w.reps+'. ')+(gps?tg+' Meter schnell':sayT(tg)+' schnell'))}
  else{tcBeep('jog');const sp=TC.splits[TC.splits.length-1];tcSay('Traben. '+(sp?sayT(sp[0])+'. ':'')+(gps?tg+' Meter':sayT(tg))+' locker.')}
  tcRunUI()}
 function tcTick(){if(!TC.run)return;const now=performance.now();
@@ -1511,15 +1572,16 @@ function tcRunUI(soft){const{w}=TC;const b=$('tcb');const p=TC.ph,gps=TC.mode===
  <div class="tcspl">${sp}</div>
  <div class="tcbtns"><button type="button" class="b" data-tcp>${TC.paused?'Weiter':'Pause'}</button><button type="button" class="b" data-tcn>Überspringen</button><button type="button" class="b tclk" data-tcl aria-label="Bildschirm sperren">Sperren</button></div>
  <button class="xbtn tcx" type="button" data-tcend>Beenden</button></div>`}
+function tcSave(fin){const{w}=TC;if(!TC.splits.length)return;state.done['trk:'+TC.id]={v:1,t:Date.now(),mode:TC.mode,fast:w.fast,jog:w.jog,reps:w.reps,fin:!!fin,
+ splits:TC.splits.map(s=>[Math.round(s[0]*10)/10,Math.round(s[1])]),jogs:TC.jogs.map(s=>[Math.round(s[0]*10)/10,Math.round(s[1])])};save()}
 function tcFinish(){clearInterval(tcInt);TC.run=false;TC.done=true;tcBeep('end');const{w}=TC;
  const n=TC.splits.length;tcSay(n>=w.reps?'Geschafft! Alle '+w.reps+' Wiederholungen. Jetzt locker auslaufen.':'Training beendet. '+n+' Wiederholungen.');
- tcGps(false);try{tcWL&&tcWL.release()}catch(e){}tcWL=null;$('tclock').hidden=true;
- if(n){state.done['trk:'+TC.id]={v:1,t:Date.now(),mode:TC.mode,fast:w.fast,splits:TC.splits.map(s=>[Math.round(s[0]*10)/10,Math.round(s[1])])};save()}
+ tcGps(false);try{tcWL&&tcWL.release()}catch(e){}tcWL=null;$('tclock').hidden=true;tcSave(true);
  const av=n?TC.splits.reduce((a,s)=>a+s[0],0)/n:0;const rows=TC.splits.map((s,i)=>`<tr><td>${i+1}</td><td>${mmss(s[0])}</td><td>${Math.round(s[1])} m</td><td>${s[1]>50?mmss(s[0]/s[1]*1000)+'/km':'–'}</td></tr>`).join('');
  $('tcb').innerHTML=`<div class="tchd"><span class="repk">Track-Coach</span><h2>${n>=w.reps?'Geschafft!':'Beendet'}</h2><p>${n} von ${w.reps} × ${w.fast} m${n?' · Ø '+mmss(av):''}</p></div>
- ${n?`<table class="tctab"><thead><tr><th>#</th><th>Zeit</th><th>Strecke</th><th>Pace</th></tr></thead><tbody>${rows}</tbody></table>`:''}
- <p class="tcn">Jetzt noch ca. 1,5 km locker auslaufen.</p>
- <div class="row">${isDone(TC.e)?'':'<button class="b pri" type="button" data-tcdone>Einheit abhaken</button>'}<button class="b" type="button" data-tcx>Schließen</button></div>`}
+ ${n?`<table class="tctab"><thead><tr><th>Nr.</th><th>Zeit</th><th>Strecke</th><th>Pace</th></tr></thead><tbody>${rows}</tbody></table>`:''}
+ <p class="tcn">${n?'Deine Rundenzeiten sind gespeichert. Lauf dich jetzt locker aus. Danach hakst du die Einheit ab und trägst Gesamtstrecke und Ø Pace aus Strava ein. Die App rechnet Ein- und Auslaufen dann selbst heraus.':'Es wurde keine Wiederholung aufgezeichnet.'}</p>
+ <div class="row one"><button class="b pri" type="button" data-tcx>${n?'Track verlassen, jetzt auslaufen':'Schließen'}</button></div>`}
 function tcStop(){clearInterval(tcInt);TC.run=false;tcGps(false);try{tcWL&&tcWL.release()}catch(e){}tcWL=null;try{speechSynthesis.cancel()}catch(e){}$('tclock').hidden=true}
 document.addEventListener('visibilitychange',()=>{if(!TC.run)return;if(document.hidden)TC.missed=true;else{tcWake();tcRunUI()}});
 document.addEventListener('click',ev=>{const t=ev.target;
@@ -1527,7 +1589,8 @@ document.addEventListener('click',ev=>{const t=ev.target;
  if(!t.closest('#tcdlg'))return;
  const m=t.closest('[data-tcm]');if(m){TC.mode=m.dataset.tcm;ui.tcm=TC.mode;saveUi();tcGps(TC.mode==='gps');tcSetup();return}
  const s=t.closest('[data-tcs]');if(s){const k=s.dataset.tcs;TC[k]=Math.min(600,Math.max(10,TC[k]+ +s.dataset.d));const cur=state.done['wed:'+TC.id];if(cur&&cur.v){state.done['wed:'+TC.id]={...cur,[k]:TC[k],t:Date.now()};save()}tcSetup();return}
- if(t.closest('[data-tctest]')){try{tcAC=tcAC||new (window.AudioContext||window.webkitAudioContext)();tcAC.resume()}catch(e){}tcBeep('go');setTimeout(()=>tcSay('Test. So klingen die Ansagen.'),600);return}
+ if(t.closest('[data-tctest]')){try{tcAC=tcAC||new (window.AudioContext||window.webkitAudioContext)();tcAC.resume()}catch(e){}tcBeep('go');setTimeout(()=>tcBeep('jog'),900);setTimeout(()=>tcBeep('tick'),1900);if(ui.tcv)setTimeout(()=>tcSay('Test. So klingen die Ansagen.'),2400);return}
+ const vv=t.closest('[data-tcv]');if(vv){ui.tcv=vv.checked;saveUi();if(ui.tcv)tcSay('Sprachansagen an',true);return}
  if(t.closest('[data-tcgo]')){tcStart();return}
  if(t.closest('[data-tcp]')){const now=performance.now();if(TC.paused){TC.pau+=now-TC.pz;TC.paused=false;tcSay('Weiter')}else{TC.pz=now;TC.paused=true;tcSay('Pause')}tcRunUI();return}
  if(t.closest('[data-tcn]')){if(TC.idx>=0)tcNext();else{TC.t0=performance.now()-5000}return}
@@ -1535,7 +1598,7 @@ document.addEventListener('click',ev=>{const t=ev.target;
  if(t.closest('[data-tcend]')){tcSay('Training beendet');tcFinish();return}
  if(t.closest('[data-tcdone]')){$('tcdlg').close();setTimeout(()=>toggleItem(TC.id,true,null),250);return}
  if(t.closest('[data-tcx]')){$('tcdlg').close()}});
-document.getElementById('tcdlg').addEventListener('close',tcStop);
+document.getElementById('tcdlg').addEventListener('close',()=>{tcStop();render()});
 document.getElementById('tcdlg').addEventListener('cancel',ev=>{if(TC.run)ev.preventDefault()});
 (()=>{const lk=document.getElementById('tclock');let tm=0;const bar=()=>lk.querySelector('.tcun i');
  const down=ev=>{ev.preventDefault();const b=bar();if(b){b.style.transition='width 2s linear';b.style.width='100%'}tm=setTimeout(()=>{lk.hidden=true},2000)};
@@ -1544,6 +1607,39 @@ document.getElementById('tcdlg').addEventListener('cancel',ev=>{if(TC.run)ev.pre
 
 const VOLT=['run','long','opt'];
 function volCfg(){const v=state.done.vol;return v&&v.v?v:{pct:0,from:1}}
+// ---------- v64: krank melden, Plan passt sich an ----------
+function sickEps(){const r=[];for(const k in state.done)if(k.startsWith('sick:')){const x=state.done[k];if(x&&x.v)r.push({...x,key:k})}return r.sort((a,b)=>a.from<b.from?-1:1)}
+function sickOpen(){return sickEps().find(x=>!x.to)||null}
+function sickEp(s){return sickEps().find(x=>s>=x.from&&s<=(x.to||today))||null}
+function sickDays(x){return Math.round((pd(x.to||today)-pd(x.from))/864e5)+1}
+function rampLen(x){const d=sickDays(x);return x.mode==='light'?Math.min(3,Math.max(1,Math.ceil(d/2))):Math.min(7,Math.max(2,d))}
+function rampOf(s){for(const x of sickEps()){if(!x.to||x.noramp)continue;const d=Math.round((pd(s)-pd(x.to))/864e5),n=rampLen(x);if(d>=1&&d<=n)return{k:d,n,x}}return null}
+function applySick(){for(const e of ITEMS){e.sick=false;e.ramp=null;if(e.type!=='club')e.hint=e.bhint;if(['rest','race','ski'].includes(e.type))continue;
+  if(isDone(e))continue;const ep=sickEp(e.date);
+  if(ep){e.sick=ep.mode||'rest';if(e.type==='club'){e.track=null;e.km=e.bkm;e.text=e.btext}continue}
+  const r=rampOf(e.date);if(!r)continue;e.ramp=r;const f=Math.min(.85,.5+.35*(r.k-1)/Math.max(1,r.n-1));
+  if(['run','long','club','opt'].includes(e.type)){const km=Math.max(3,Math.round(e.bkm*f));e.km=km;e.text=km+' km ganz locker';e.track=null;
+   e.hint=`Wiedereinstieg nach dem Kranksein, Tag ${r.k} von ${r.n}: nur locker, kein Tempo, keine Steigerungen. Fühlt es sich schlecht an, brich ab und mach morgen weiter.`}
+  else if(e.type==='gym')e.hint=(e.bhint?e.bhint+' ':'')+`Wiedereinstieg, Tag ${r.k} von ${r.n}: leichter als sonst, einen Satz weniger und etwas weniger Gewicht.`}
+ for(let i=0;i<22;i++)WEEKKM[i]=ITEMS.filter(e=>e.wk===i+1&&['run','long','club','race'].includes(e.type)).reduce((a,e)=>a+e.km,0)}
+function sickSet(x){state.done['sick:'+x.from]={...x,v:1,t:Date.now()};save();render()}
+function sickDel(x){state.done[x.key]={v:0,t:Date.now()};save();render()}
+function sickHTML(){if(sel>today)return'';const o=sickOpen();const fd=s=>DOWS[(pd(s).getDay()+6)%7]+', '+pd(s).getDate()+'.'+(pd(s).getMonth()+1)+'.';
+ if(o&&sel>=o.from){const d=sickDays(o),n=rampLen({...o,to:today});
+  return`<div class="sickc"><b>${o.mode==='light'?'Leicht erkältet':'Krank'} seit ${o.from===today?'heute':fd(o.from)}</b>
+  <p>${o.mode==='light'?'Training ist freiwillig: höchstens 30 Minuten sehr locker, nur wenn du dich gut fühlst. Nichts davon zählt als verpasst.':'Alle Einheiten entfallen und zählen nicht als verpasst. Ruh dich aus. Bei Fieber gar kein Sport.'}</p>
+  <p>Wenn du wieder fit bist, baut dich die App ${n===1?'einen Tag':n+' Tage'} lang mit kürzeren, lockeren Einheiten wieder auf.</p>
+  <div class="dbtns"><button type="button" class="dbtn" data-sickok>${o.from===today?'Doch nicht krank':'Wieder fit'}</button>${o.from===today?'':`<button type="button" class="xbtn" data-sickdel>Krankmeldung löschen</button>`}</div></div>`}
+ const r=rampOf(sel);if(r)return`<div class="sickc ramp"><b>Wiedereinstieg · Tag ${r.k} von ${r.n}</b><p>Die Einheiten sind gekürzt und ganz locker. Ab ${fd(add(r.x.to,r.n+1))} gilt wieder der normale Plan.</p><button type="button" class="xbtn" data-sickdel2="${r.x.key}">Wiedereinstieg abbrechen</button></div>`;
+ if(!o&&sel>add(today,-14))return`<button type="button" class="lnk sickl" data-sickopen>Krank? Hier melden, dann passt sich der Plan an</button>`;return''}
+document.addEventListener('click',ev=>{const t=ev.target;
+ if(t.closest('[data-sickopen]')){$('skfrom').value=sel<=today?sel:today;$('skfrom').max=today;$('skfrom').min=add(today,-14);document.querySelectorAll('#skdlg [data-skm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skm==='rest'));$('skdlg').showModal();return}
+ const m=t.closest('#skdlg [data-skm]');if(m){document.querySelectorAll('#skdlg [data-skm]').forEach(b=>b.setAttribute('aria-pressed',b===m));return}
+ if(t.closest('[data-skgo]')){const f=$('skfrom').value||today;const md=document.querySelector('#skdlg [data-skm][aria-pressed=true]');$('skdlg').close();sickSet({from:f>today?today:f,to:null,mode:md?md.dataset.skm:'rest'});toast('Krank gemeldet. Gute Besserung!');return}
+ if(t.closest('[data-skx]')){$('skdlg').close();return}
+ if(t.closest('[data-sickok]')){const o=sickOpen();if(!o)return;if(o.from===today){sickDel(o);return}sickSet({from:o.from,mode:o.mode,to:add(today,-1)});toast('Schön, dass du wieder fit bist!');return}
+ if(t.closest('[data-sickdel]')){const o=sickOpen();if(o)sickDel(o);return}
+ const d2=t.closest('[data-sickdel2]');if(d2){const x=state.done[d2.dataset.sickdel2];if(x){state.done[d2.dataset.sickdel2]={...x,noramp:1,t:Date.now()};save();render()}return}});
 function applyVol(){const v=volCfg();const f=1+(v.pct||0)/100;
  for(const e of ITEMS){if(!VOLT.includes(e.type)||e.wk<v.from||f===1){e.km=e.bkm;e.text=e.btext;continue}
   const sc=x=>Math.min(e.type==='long'?22:12,Math.round(x*f));e.km=sc(e.bkm);
@@ -1552,7 +1648,7 @@ function applyVol(){const v=volCfg();const f=1+(v.pct||0)/100;
  for(let i=0;i<22;i++)WEEKKM[i]=ITEMS.filter(e=>e.wk===i+1&&['run','long','club','race'].includes(e.type)).reduce((a,e)=>a+e.km,0)}
 ITEMS.forEach(e=>e.orig=e.date);
 const MOVABLE=e=>checkable(e)&&e.type!=='race';
-function applyMoves(){for(const e of ITEMS){const m=state.done['mv:'+e.id];e.date=m&&m.v&&m.to?m.to:e.orig}for(const k in EV)delete EV[k];for(const e of ITEMS)(EV[e.date]=EV[e.date]||[]).push(e);
+function applyMoves(){for(const e of ITEMS){const m=state.done['mv:'+e.id];e.date=m&&m.v&&m.to?m.to:e.orig}applySick();for(const k in EV)delete EV[k];for(const e of ITEMS)(EV[e.date]=EV[e.date]||[]).push(e);
  for(const x of exams()){const wk=Math.floor(Math.round((pd(x.date)-pd(START))/864e5)/7)+1;(EV[x.date]=EV[x.date]||[]).unshift({id:'exam-'+x.k,exKey:x.k,type:'exam',date:x.date,orig:x.date,text:'Prüfung: '+x.title+(x.time?', '+x.time+' Uhr':''),hint:'',km:0,wk})}
  for(const k in EV){const a=EV[k];if(a.some(e=>e.type!=='rest'))EV[k]=a.filter(e=>e.type!=='rest'||a.length===1)}}
 const WEEKKM=W.map((_,i)=>ITEMS.filter(e=>e.wk===i+1&&['run','long','club','race'].includes(e.type)).reduce((a,e)=>a+e.km,0));
@@ -1566,7 +1662,7 @@ const $=id=>document.getElementById(id);
 function setSync(t){$('sync').textContent=t;let s='local',l='Sync einrichten';if(/^Synchronisiert/.test(t)){s='ok';l='Sync an'}else if(/Wird synchronisiert/.test(t)){s='busy';l='Sync …'}else if(/^Offline/.test(t)){s='off';l='Offline'}else if(/fehlgeschlagen|nicht erreichbar/.test(t)){s='err';l='Sync-Fehler'}else if(/Sync nicht eingerichtet/.test(t)){s='local';l='Nur lokal'}
  $('sdot').dataset.s=s;$('acctTxt').textContent=l;$('acct').title=t;$('acct').setAttribute('aria-label','Sync und Konto: '+t)}
 const isDone=e=>!!(state.done[e.id]&&state.done[e.id].v);
-const checkable=e=>T[e.type][2]>=0;
+const checkable=e=>T[e.type][2]>=0&&!e.sick;
 const RUNT=['run','long','club','opt','race'];const isRun=e=>RUNT.includes(e.type);
 const LOG=id=>{const l=state.done['log:'+id];return l&&l.v?l:null};
 const akm=e=>{const l=LOG(e.id);if(l&&l.km)return l.km;if(isShort(e)){const s=shortOf(e);return s?s.km:e.km}return e.km};
@@ -1629,7 +1725,7 @@ function head(){const c=calc();const dl=Math.round((pd(RACE)-pd(today))/864e5);
  $('stats').innerHTML=`<span><b>${fkm(c.km)}<small> km</small></b>gelaufen</span><span><b>${c.longest?fkm(c.longest)+'<small> km</small>':'–'}</b>längster Lauf</span><span><b>${wn}<small> / 22</small></b>Woche</span>`+(c.opt?`<span><b>${c.opt}</b>Bonusläufe</span>`:'')}
 function mark(e){const c=T[e.type][1];if(!checkable(e))return`<span class="mk info" style="--c:${c}"></span>`;
  const cls=isDone(e)?'done':(e.date<today&&e.type!=='opt'?'miss':'');return`<span class="mk ${cls}" style="--c:${c}"></span>`}
-const isOff=s=>s>=START&&s<=RACE&&!(EV[s]||[]).some(e=>checkable(e));
+const isOff=s=>s>=START&&s<=RACE&&!sickEp(s)&&!(EV[s]||[]).some(e=>checkable(e));
 const offDone=s=>!!(state.done['off:'+s]&&state.done['off:'+s].v);
 function cal(){const[y,m]=month.split('-').map(Number);$('mname').textContent=MON[m-1]+' '+y;
  const first=new Date(y,m-1,1),off=(first.getDay()+6)%7,len=new Date(y,m,0).getDate();let h='';
@@ -1641,6 +1737,7 @@ function cal(){const[y,m]=month.split('-').map(Number);$('mname').textContent=MO
   if(req.length){st=nd===req.length?(req.some(isShort)?'dshort':'done'):nd>0?'part':s<today?'miss':'plan';if(race&&st!=='done'&&st!=='dshort')st='race'}
   else if(opt.length)st=opt.some(isDone)?'done':'free';
   else if(ski)st='ski';else if(exam)st='exam';
+  if(sickEp(s)&&!nd)st='sick';
   const offd=isOff(s),od=offd&&offDone(s);if(od&&st==='free')st='odone';
   const run=ev.some(isRun),gym=ev.some(e=>e.type==='gym');
   const ics=(run?'<svg class="ic run"><use href="#i-shoe"/></svg>':'')+(gym?'<svg class="ic gym"><use href="#i-dumbbell"/></svg>':'')+(!run&&!gym&&ski?'<svg class="ic"><use href="#i-snow"/></svg>':'')+(exam&&!req.length?'<svg class="ic"><use href="#i-pen"/></svg>':'')+(offd?'<svg class="ic off"><use href="#i-stretch"/></svg>':'');
@@ -1653,10 +1750,10 @@ function dayv(){const ev=EV[sel]||[];$('dtitle').textContent=sel===today?'Heute'
  const exT=(EV[add(sel,1)]||[]).find(x=>x.type==='exam'),exN=(EV[sel]||[]).find(x=>x.type==='exam');
  const exh=exN?`<li class="exh"><b>Heute Prüfung. Viel Erfolg!</b>Training nur, wenn es passt. Die Kurzvariante zählt auch.</li>`:exT?`<li class="exh"><b>Morgen Prüfung: ${exT.text.replace('Prüfung: ','')}</b>Wenn es knapp wird, ist die Kurzvariante völlig okay. Harte Einheiten lieber verschieben.</li>`:'';
  const hasCk=ev.some(e=>checkable(e)),off=!hasCk&&isOff(sel);
- $('items').innerHTML=exh+wxTomorrow()+ev.filter(e=>hasCk||e.type!=='rest').map(e=>{const[tl0,c]=T[e.type];const tl=e.track?'Track':tl0;const ck=checkable(e),d=isDone(e);
+ $('items').innerHTML=(sickHTML()?'<li class="sickli">'+sickHTML()+'</li>':'')+exh+wxTomorrow()+ev.filter(e=>hasCk||e.type!=='rest').map(e=>{const[tl0,c]=T[e.type];const tl=e.sick?(e.sick==='light'&&isRun(e)?'Freiwillig · krank':'Entfällt · krank'):e.ramp?'Wiedereinstieg':e.track?'Track':tl0;const ck=checkable(e),d=isDone(e);
   const mvd=e.date!==e.orig,can=MOVABLE(e);
   const sh=shortOf(e),isS=isShort(e);
-  return`<li class="it${d?' done':''}${isS?' short':''}${ck?'':' info'}" style="--c:${c}"${can?` draggable="true" data-drag="${e.id}"`:''}>${ck?`<label class="cb" data-cb="${e.id}"><input type="checkbox" switch class="hsw" data-id="${e.id}" ${d?'checked':''} aria-label="${tl}: ${e.text.replace(/"/g,'')} abhaken"><span aria-hidden="true">${d?'✓':''}</span></label>`:'<span class="cb" aria-hidden="true">•</span>'}<div><div class="tag">${tl}${e.km?' · '+String(e.km).replace('.',',')+' km':''}${mvd?` <span class="mvt">· verschoben von ${fmtS(e.orig)}</span>`:''}</div><div class="t">${e.text}</div>${e.hint?`<div class="h">${e.hint}</div>`:''}${wedHTML(e)}${(e.type==='long'||e.type==='race')&&!d&&wxSoon(e.date)?`<div data-wx="${e.date}">${wxHTML(e.date)}</div>`:''}${e.type==='race'?'<button class="raceb" data-race>Renntag-Modus öffnen</button>':''}${isS?`<div class="kvd">✓ Kurzvariante: ${sh?sh.text:''}</div><div><button class="upg" data-full="${e.id}">Doch voll geschafft</button></div>`:''}${e.type==='exam'?`<button class="exb" data-xedit="${e.exKey}">Prüfung bearbeiten oder verschieben</button>`:''}<div class="acts">${d&&isRun(e)?logLine(e):''}${can?`<button class="mvb" data-mv="${e.id}"><svg aria-hidden="true"><use href="#i-move"/></svg>Verschieben</button>`:''}</div>${sh&&!d?`<details class="kvx"><summary>Nur Kurzvariante geschafft?</summary><div class="kvt">Kurzvariante: ${sh.text}. Zählt als erledigt, im Fortschritt zu 60 %.</div><label class="kv" style="--c:${c}"><input type="checkbox" switch class="hsw2" data-short="${e.id}" aria-label="Kurzvariante abhaken: ${sh.text}">Ja, Kurzvariante abhaken</label></details>`:''}</div></li>`}).join('')+(ev.some(e=>checkable(e))?'':(isOff(sel)?`<li class="it offit${offDone(sel)?' done':''}" style="--c:var(--teal)"><label class="cb"><input type="checkbox" switch class="osw" data-off="${sel}" ${offDone(sel)?'checked':''} aria-label="Dehnen am Off-Tag abhaken"><span aria-hidden="true">${offDone(sel)?'✓':''}</span></label><div><div class="tag">Off-Tag · zählt nicht zum Fortschritt</div><div class="t">Dehnen</div><button class="mvb" type="button" data-swap="${sel}"><svg aria-hidden="true"><use href="#i-move"/></svg>Mit anderem Tag tauschen</button></div></li>`:'')+`<li class="freeday${off?' isoff':''}">${off?'':'<p class="pfree">Frei, kein Training geplant. Gönn dir Erholung.</p>'}${stretchHTML(sel,1)}</li>`);const leg=ev.find(e=>e.type==='gym'&&e.text.startsWith('Beine'));const pp=ev.find(e=>e.type==='gym'&&/^(Push|Pull)/.test(e.text));$('legs').innerHTML=(leg?legsSummary(leg.wk):'')+(pp?kneeSummary(pp):'')}
+  return`<li class="it${d?' done':''}${isS?' short':''}${ck?'':' info'}" style="--c:${c}"${can?` draggable="true" data-drag="${e.id}"`:''}>${ck?`<label class="cb" data-cb="${e.id}"><input type="checkbox" switch class="hsw" data-id="${e.id}" ${d?'checked':''} aria-label="${tl}: ${e.text.replace(/"/g,'')} abhaken"><span aria-hidden="true">${d?'✓':''}</span></label>`:'<span class="cb" aria-hidden="true">•</span>'}<div><div class="tag">${tl}${e.km?' · '+String(e.km).replace('.',',')+' km':''}${mvd?` <span class="mvt">· verschoben von ${fmtS(e.orig)}</span>`:''}</div><div class="t">${e.text}</div>${e.hint?`<div class="h">${e.hint}</div>`:''}${wedHTML(e)}${(e.type==='long'||e.type==='race')&&!d&&wxSoon(e.date)?`<div data-wx="${e.date}">${wxHTML(e.date)}</div>`:''}${e.type==='race'?'<button class="raceb" data-race>Renntag-Modus öffnen</button>':''}${isS?`<div class="kvd">✓ Kurzvariante: ${sh?sh.text:''}</div><div><button class="upg" data-full="${e.id}">Doch voll geschafft</button></div>`:''}${e.type==='exam'?`<button class="exb" data-xedit="${e.exKey}">Prüfung bearbeiten oder verschieben</button>`:''}<div class="acts">${d&&isRun(e)?logLine(e):''}${can?`<button class="mvb" data-mv="${e.id}"><svg aria-hidden="true"><use href="#i-move"/></svg>Verschieben</button>`:''}</div>${sh&&!d?`<details class="kvx"><summary>Nur Kurzvariante geschafft?</summary><div class="kvt">Kurzvariante: ${sh.text}. Zählt als erledigt, im Fortschritt zu 60 %.</div><label class="kv" style="--c:${c}"><input type="checkbox" switch class="hsw2" data-short="${e.id}" aria-label="Kurzvariante abhaken: ${sh.text}">Ja, Kurzvariante abhaken</label></details>`:''}</div></li>`}).join('')+(ev.some(e=>checkable(e))?'':(isOff(sel)?`<li class="it offit${offDone(sel)?' done':''}" style="--c:var(--teal)"><label class="cb"><input type="checkbox" switch class="osw" data-off="${sel}" ${offDone(sel)?'checked':''} aria-label="Dehnen am Off-Tag abhaken"><span aria-hidden="true">${offDone(sel)?'✓':''}</span></label><div><div class="tag">Off-Tag · zählt nicht zum Fortschritt</div><div class="t">Dehnen</div><button class="mvb" type="button" data-swap="${sel}"><svg aria-hidden="true"><use href="#i-move"/></svg>Mit anderem Tag tauschen</button></div></li>`:'')+(sickEp(sel)?'':`<li class="freeday${off?' isoff':''}">${off?'':'<p class="pfree">Frei, kein Training geplant. Gönn dir Erholung.</p>'}${stretchHTML(sel,1)}</li>`));const leg=ev.find(e=>e.type==='gym'&&!e.sick&&e.text.startsWith('Beine'));const pp=ev.find(e=>e.type==='gym'&&!e.sick&&/^(Push|Pull)/.test(e.text));$('legs').innerHTML=(leg?legsSummary(leg.wk):'')+(pp?kneeSummary(pp):'')}
 const KEX=[{"id": "hfr", "name": "Hip Flexor Raises mit Kettlebell", "block": "knee", "frames": [{"H": [92, 80.0], "N": [92.0, 28.0], "hd": [92.0, 10.0], "KR": [101.7, 118.8], "AR": [107.2, 158.4], "TR": [120.2, 158.4], "ER": [87.1, 55.6], "WR": [84.9, 81.5], "KL": [92.0, 120.0], "AL": [92.0, 160.0], "TL": [105.0, 160.0], "EL": [88.1, 55.7], "WL": [86.3, 81.7]}, {"H": [92, 80.0], "N": [90.2, 28.0], "hd": [89.6, 10.0], "KR": [131.4, 73.1], "AR": [137.0, 112.7], "TR": [149.9, 111.5], "ER": [82.9, 55.1], "WR": [80.7, 81.0], "KL": [92.0, 120.0], "AL": [92.0, 160.0], "TL": [105.0, 160.0], "EL": [84.4, 55.4], "WL": [82.6, 81.4]}], "props": [["box", 62, 0, 40, 26], ["kb", "TR"]], "dose": ["2 × 10 je Seite, oben 2 s halten", "2 × 10 je Seite, oben 2 s halten", "2 × 10 je Seite, oben 2 s halten"], "cue": "Auf der Stufe stehen, Knie mit Gewicht am Fuß hochziehen.", "desc": "Stell dich mit einem Bein auf eine Stufe oder Erhöhung, das andere Bein hängt frei daneben. Häng eine leichte Kettlebell mit dem Griff über den Fuß des freien Beins, Fußspitze angezogen. Zieh das Knie kontrolliert so hoch wie möglich, halte oben 2 Sekunden und senk es langsam wieder ab. Zum Festhalten eine Hand an die Wand.", "tips": ["Aufrecht bleiben, nicht nach hinten lehnen.", "Fußspitze bleibt angezogen, damit die Kettlebell nicht rutscht.", "Leicht anfangen, 4–8 kg reichen. Die Hüftbeuger tragen beim Laufen jeden Schritt."], "hold": [0.5, 0.9], "trans": 0.7}, {"id": "petersen", "name": "Petersen Step-downs mit Kettlebell", "block": "knee", "frames": [{"H": [92, 82.0], "N": [92.0, 30.0], "hd": [92.0, 12.0], "KR": [92.0, 122.0], "AR": [92.0, 162.0], "TR": [105.0, 162.0], "ER": [108.1, 52.9], "WR": [114.8, 27.8], "KL": [108.9, 118.3], "AL": [115.9, 157.6], "TL": [128.9, 157.6], "EL": [106.0, 54.2], "WL": [114.9, 29.8]}, {"H": [86, 124.9], "N": [95.0, 73.7], "hd": [98.2, 56.0], "KR": [123.6, 138.6], "AR": [95.3, 166.9], "TR": [107.4, 162.0], "ER": [114.8, 93.5], "WR": [119.3, 67.9], "KL": [122.0, 142.4], "AL": [123.3, 182.4], "TL": [136.3, 183.5], "EL": [113.0, 95.1], "WL": [119.8, 70.0]}], "props": [["box", 60, 0, 52, 24], ["kb", "WR"]], "dose": ["2 × 8 je Seite, 3 s runter", "2 × 8 je Seite, 3 s runter", "2 × 8 je Seite, 3 s runter"], "cue": "Knie wandert über die Zehen nach vorn, Ferse des freien Beins tippt ab.", "desc": "Stell dich mit einem Fuß auf eine niedrige Stufe, die Kettlebell hältst du mit beiden Händen vor der Brust. Beug das Standbein langsam, sodass das Knie weit über die Zehen nach vorn wandert, und tipp mit der Ferse des freien Beins vor der Stufe kurz auf den Boden. Dann wieder hochdrücken.", "tips": ["Knie bleibt in Linie mit der zweiten Zehe, nicht nach innen.", "Becken bleibt waagerecht.", "Die Ferse des Standbeins darf sich leicht heben. Genau das trainiert die Knie-Belastbarkeit."], "hold": [0.5, 0.7], "trans": 0.9}, {"id": "slcalf", "name": "Einbeinige Wadenheber mit Kettlebell", "block": "knee", "frames": [{"H": [100, 90.1], "N": [101.8, 38.1], "hd": [102.4, 20.1], "KR": [100.0, 130.1], "AR": [100.0, 170.1], "TR": [111.5, 164.0], "ER": [101.8, 66.1], "WR": [101.8, 92.1], "KL": [108.3, 129.2], "AL": [72.1, 112.3], "TL": [85.1, 112.3], "EL": [106.7, 65.7], "WL": [123.4, 85.6]}, {"H": [100, 75.3], "N": [100.0, 23.3], "hd": [100.0, 5.3], "KR": [100.0, 115.3], "AR": [100.0, 155.3], "TR": [109.7, 164.0], "ER": [100.0, 51.3], "WR": [100.0, 77.3], "KL": [108.3, 114.4], "AL": [72.1, 97.5], "TL": [85.1, 97.5], "EL": [104.9, 50.9], "WL": [121.6, 70.8]}], "props": [["box", 104, 0, 52, 22], ["kb", "WR"]], "dose": ["2 × 12 je Seite", "2 × 12 je Seite", "2 × 12 je Seite"], "cue": "Ferse tief unter die Kante, dann ganz hoch auf den Ballen.", "desc": "Stell dich mit dem Vorfuß eines Beins auf die Kante einer Stufe, das andere Bein ist angewinkelt. Halte die Kettlebell auf der gleichen Seite, mit der anderen Hand an der Wand festhalten. Lass die Ferse langsam unter die Kante sinken, dann drück dich ganz hoch auf den Ballen und halte kurz.", "tips": ["Knie gestreckt, aber nicht durchgedrückt.", "3 Sekunden runter, 1 Sekunde oben halten.", "Starke Waden entlasten Knie und Achillessehne beim Laufen."], "hold": [0.7, 0.8], "trans": 0.9}, {"id": "sissy", "name": "Assisted Sissy Squats", "block": "knee", "frames": [{"H": [88, 106.0], "N": [88.0, 54.0], "hd": [88.0, 36.0], "KR": [88.0, 146.0], "AR": [88.0, 186.0], "TR": [101.0, 186.0], "ER": [107.8, 73.8], "WR": [127.1, 91.2], "KL": [90.1, 145.9], "AL": [92.2, 185.9], "TL": [105.2, 185.9], "EL": [106.7, 74.8], "WL": [125.4, 92.9]}, {"H": [88, 123.4], "N": [70.2, 74.5], "hd": [64.1, 57.6], "KR": [120.8, 146.3], "AR": [92.5, 174.6], "TR": [100.5, 184.9], "ER": [98.2, 74.5], "WR": [124.2, 74.5], "KL": [119.9, 147.5], "AL": [91.7, 175.8], "TL": [99.7, 186.0], "EL": [98.1, 76.5], "WL": [124.1, 77.4]}], "props": [["pole", 127]], "dose": ["2 × 8", "2 × 8", "2 × 8"], "cue": "An einer Stange festhalten, Knie weit nach vorn, Körper bleibt eine Linie.", "desc": "Halte dich an einer Stange, einem Türrahmen oder einem Rack fest. Geh auf die Ballen und schieb die Knie langsam weit nach vorn und unten, während du dich nach hinten lehnst. Hüfte, Oberkörper und Kopf bleiben in einer Linie mit den Oberschenkeln. Nur so tief, wie es gut geht, dann kontrolliert zurück.", "tips": ["Hüfte nicht nach hinten schieben, sie bleibt gestreckt.", "Die Hände sichern nur, die Arbeit machen die Oberschenkel.", "Anfangs nur ein Stück tief gehen und mit der Zeit steigern."], "hold": [0.5, 0.8], "trans": 1.0}, {"id": "wallsit", "name": "Wall Sit halten", "block": "knee", "frames": [{"H": [76, 144.6], "N": [76.0, 92.6], "hd": [76.0, 74.6], "KR": [116.0, 144.6], "AR": [116.0, 184.6], "TR": [129.0, 184.6], "ER": [90.0, 116.9], "WR": [103.0, 94.3], "KL": [116.0, 146.0], "AL": [116.0, 186.0], "TL": [129.0, 186.0], "EL": [87.8, 118.0], "WL": [102.7, 96.7]}], "props": [["wall", 70]], "dose": ["2 × 45 s", "2 × 45 s", "2 × 45 s"], "cue": "Rücken an der Wand, Knie etwa rechter Winkel, halten.", "desc": "Lehn dich mit dem Rücken an eine Wand und geh mit den Füßen etwa einen halben Meter nach vorn. Rutsch an der Wand nach unten, bis die Knie ungefähr im rechten Winkel sind. Halte die Position ruhig, gleichmäßig atmen.", "tips": ["Knie über den Fersen, nicht über die Zehen hinaus.", "Gewicht gleichmäßig auf beiden Füßen.", "Isometrisch halten ist oft schmerzarm und stärkt die Sehne unter der Kniescheibe."], "hold": [1.5], "trans": 0.7}, {"id": "wallext", "name": "Wall Sit mit Beinstrecken", "block": "knee", "frames": [{"H": [76, 144.6], "N": [76.0, 92.6], "hd": [76.0, 74.6], "KR": [116.0, 144.6], "AR": [116.0, 184.6], "TR": [129.0, 184.6], "ER": [90.0, 116.9], "WR": [103.0, 94.3], "KL": [116.0, 146.0], "AL": [116.0, 186.0], "TL": [129.0, 186.0], "EL": [87.8, 118.0], "WL": [102.7, 96.7]}, {"H": [76, 144.6], "N": [76.0, 92.6], "hd": [76.0, 74.6], "KR": [116.0, 144.6], "AR": [155.8, 148.1], "TR": [158.1, 135.3], "ER": [90.0, 116.9], "WR": [103.0, 94.3], "KL": [116.0, 146.0], "AL": [116.0, 186.0], "TL": [129.0, 186.0], "EL": [87.8, 118.0], "WL": [102.7, 96.7]}], "props": [["wall", 70]], "dose": ["2 × 8 je Seite, 3 s halten", "2 × 8 je Seite, 3 s halten", "2 × 8 je Seite, 3 s halten"], "cue": "Im Wall Sit ein Bein strecken, halten, abstellen.", "desc": "Geh in den Wall Sit, Knie etwa im rechten Winkel. Streck ein Bein langsam nach vorn, bis es gerade ist, halte es 3 Sekunden und stell es wieder ab. Dann das andere Bein. Das Standbein trägt dabei das ganze Gewicht.", "tips": ["Rücken bleibt an der Wand, Höhe bleibt gleich.", "Oberschenkel des gestreckten Beins bleibt auf Höhe.", "Wird es zu schwer: etwas weniger tief an der Wand sitzen."], "hold": [0.7, 1.0], "trans": 0.8}];
 function kneeFor(e){const n=e.wk||1;let s=n*9301+49297;const r=()=>(s=(s*233280+1)%2147483647)/2147483647;const idx=[0,1,2,3,4,5];for(let i=5;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
  const pull=/^Pull/.test(e.text);return(pull?idx.slice(3):idx.slice(0,3)).map(i=>KEX[i])}
@@ -1694,7 +1791,7 @@ function weekv(){const e0=selWk()?{wk:selWk()}:null;if(!e0){$('week').innerHTML=
  const n=e0.wk,m=add(START,(n-1)*7);let kmDone=0;
  const rows=[0,1,2,3,4,5,6].map(k=>{const s=add(m,k),ev=(EV[s]||[]).filter(e=>e.type!=='rest');ev.forEach(e=>{if(isDone(e)&&e.km)kmDone+=e.km});
   const ck=ev.filter(checkable),dn=ck.filter(isDone).length;
-  return`<button class="wrow${s===sel?' sel':''}${s===today?' tdy':''}" data-d="${s}"><span class="wd">${DOWS[k]} ${pd(s).getDate()}.</span><span class="wt">${ev.length?ev.map(e=>e.type==='gym'?e.text.split(',')[0]:e.km?fkm(e.km)+' km '+(e.type==='club'?(e.track?'Track':'Club'):e.type==='long'?'lang':e.type==='opt'?'opt.':e.type==='race'?'Rennen':'Lauf'):T[e.type][0]).join(' · '):(k===5?'Ruhetag':'frei')}</span><span class="ws">${ck.length?dn+'/'+ck.length:''}</span></button>`}).join('');
+  return`<button class="wrow${s===sel?' sel':''}${s===today?' tdy':''}" data-d="${s}"><span class="wd">${DOWS[k]} ${pd(s).getDate()}.</span><span class="wt">${sickEp(s)&&!dn?'<i class="wsk">krank</i> ':''}${ev.length?ev.map(e=>e.type==='gym'?e.text.split(',')[0]:e.km?fkm(e.km)+' km '+(e.type==='club'?(e.track?'Track':'Club'):e.type==='long'?'lang':e.type==='opt'?'opt.':e.type==='race'?'Rennen':'Lauf'):T[e.type][0]).join(' · '):(k===5?'Ruhetag':'frei')}</span><span class="ws">${ck.length?dn+'/'+ck.length:''}</span></button>`}).join('');
  const goal=WEEKKM[n-1];
  $('week').innerHTML=`<h3>Woche ${n} von 22${LIGHT.includes(n)&&n<21?' · leichte Woche':''}</h3><div class="meta">${PH(n)} · ${Math.round(kmDone)} von ${Math.round(goal)} km</div><div class="kmbar"><i style="width:${Math.min(100,kmDone/goal*100)}%"></i></div>${rows}`}
 const REGURL='https://atoshalbmarathon.tsg78-hd.de/ihre-anmeldung/';
@@ -1746,7 +1843,7 @@ function diaryv(){const s=stats();const wk=Math.min(22,Math.max(1,Math.floor(Mat
  const sortbar=logs.length>1?`<div class="sortr" role="group" aria-label="Läufe sortieren">${SO.map(([k,t])=>`<button data-sort="${k}" aria-pressed="${so===k}">${t}</button>`).join('')}</div>`:'';
  const dots=f=>`<span class="dots" aria-label="Gefühl ${f} von 5">${[1,2,3,4,5].map(i=>`<i class="${i<=f?'on':''}"></i>`).join('')}</span>`;
  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const runs=logs.map(e=>{const l=LOG(e.id);const meta=[l.at?(l.sid?'Gestartet ':'Eingetragen ')+fdt(l.at):'',l.temp!=null?ftemp(l.temp):(l.lat!=null?'Temperatur folgt':''),l.elev!=null?l.elev+' Hm':'',l.hr!=null?'Ø '+l.hr+' bpm':''].filter(Boolean).join(' · ');return`<li><div class="rh"><b>${fmt(e.date)}</b><span>${e.track?'Track':T[e.type][0]}</span></div>${meta?`<div class="rm">${meta}</div>`:''}
+ const runs=logs.map(e=>{const l=LOG(e.id);const meta=[l.at?(l.sid?'Gestartet ':'Eingetragen ')+fdt(l.at):'',l.temp!=null?ftemp(l.temp):(l.lat!=null?'Temperatur folgt':''),l.elev!=null?l.elev+' Hm':'',l.hr!=null?'Ø '+l.hr+' bpm':'',l.trk?'Track '+fkm(l.trk.km)+' km · '+mmss(l.trk.sec/l.trk.km)+'/km':'',l.wu?'Ein/Aus '+fkm(l.wu.km)+' km · '+mmss(l.wu.sec/l.wu.km)+'/km':''].filter(Boolean).join(' · ');return`<li><div class="rh"><b>${fmt(e.date)}</b><span>${e.track?'Track':T[e.type][0]}</span></div>${meta?`<div class="rm">${meta}</div>`:''}
   <dl><div><dt>Distanz</dt><dd>${fkm(l.km)} km</dd></div><div><dt>Zeit</dt><dd>${l.sec?fdur(l.sec):'–'}</dd></div><div><dt>Pace</dt><dd>${fpace(l.km,l.sec)}</dd></div><div><dt>Gefühl</dt><dd>${l.feel?dots(l.feel):'–'}</dd></div></dl>
   ${l.note?`<p class="nt">${esc(l.note)}</p>`:''}${l.sid&&/^\d+$/.test(l.sid)?`<a class="vos" href="https://www.strava.com/activities/${l.sid}" target="_blank" rel="noopener">View on Strava</a>`:''}<button class="lg ed" data-log="${e.id}">bearbeiten</button></li>`}).join('');
  $('diary').innerHTML=`<h2>Lauftagebuch</h2>
@@ -1815,20 +1912,33 @@ let bfBusy=false;async function backfill(){if(bfBusy||!navigator.onLine)return;b
  try{for(const k of Object.keys(state.done)){const L=state.done[k];if(!k.startsWith('log:')||!L.v||L.temp!=null||L.lat==null||!L.at||Date.now()-L.at>90*864e5)continue;
   const t=await fetchTemp(L.lat,L.lon,L.at).catch(()=>null);if(t==null)continue;const n={...L,temp:Math.round(t*10)/10,t:Date.now()};delete n.lat;delete n.lon;state.done[k]=n;save();render()}}finally{bfBusy=false}}
 addEventListener('online',()=>setTimeout(backfill,1500));setTimeout(backfill,2500);
-function openLog(id){const e=ITEMS.find(x=>x.id===id);if(!e)return;logId=id;const l=LOG(id);
+function openLog(id){const e=ITEMS.find(x=>x.id===id);if(!e)return;logId=id;const l=LOG(id);const tr0=trkOf(id);if(tr0&&!(l&&l.sec))setMode('pace',false);
  $('lp').textContent=e.text+' · '+fmt(e.date);$('lkm').value=fkm(l?l.km:akm(e));
  {const km0=l?l.km:akm(e),v=l&&l.sec?(mode==='time'?l.sec:Math.round(l.sec/km0)):0;$('lmin').value=v?Math.floor(v/60):'';$('lsec').value=v?pad(v%60):''}setMode(mode,false);$('lnote').value=l&&l.note||'';
- setFeel(l&&l.feel||0);$('ldel').hidden=!l;$('lundo').hidden=!pendUndo||pendUndo.id!==id;updPace();
+ setFeel(l&&l.feel||0);$('ldel').hidden=!l;$('lundo').hidden=!pendUndo||pendUndo.id!==id;updPace();trkSplit();
  logAt=l&&l.at?l.at:Date.now();$('lat').textContent=(l&&l.at?'Eingetragen ':'Wird gespeichert mit: ')+fdt(logAt);
  $('ltemp').value=l&&l.temp!=null?fkm(l.temp):'';if(l&&l.temp!=null){wxFor=null;$('lwx').textContent=''}else if(l&&l.lat!=null){wxFor=null;$('lwx').textContent='Wird nachgetragen, sobald du online bist.'}else wxStart(id);
  stImp=null;stvRender();$('ldlg').showModal()}
 ['lkm','lmin','lsec'].forEach(i=>$(i).addEventListener('input',updPace));
+// Track: Bahnanteil aus den gespeicherten Rundenzeiten, der Rest ist Ein- und Auslaufen
+function trkOf(id){const r=state.done['trk:'+id];if(!(r&&r.v&&r.splits&&r.splits.length))return null;const all=r.splits.concat(r.jogs||[]);
+ return{m:all.reduce((a,s)=>a+s[1],0),s:all.reduce((a,s)=>a+s[0],0),n:r.splits.length,fast:r.fast}}
+function trkSplit(){const t=logId?trkOf(logId):null,box=$('ltrk');if(!box)return null;if(!t){box.hidden=true;return null}box.hidden=false;
+ const km=parseFloat($('lkm').value.replace(',','.')),sec=totalSec();const tk=t.m/1000;
+ let html=`<div><b>Track</b>${fkm(tk)} km in ${mmss(t.s)} (${mmss(t.s/tk)}/km)</div>`;let wu=null;
+ if(km>0&&sec>0){const rk=km-tk,rs=sec-t.s;if(rk>.05&&rs>0){wu={km:Math.round(rk*100)/100,sec:Math.round(rs)};html+=`<div><b>Ein- und Auslaufen</b>${fkm(wu.km)} km in ${mmss(wu.sec)} (${mmss(wu.sec/wu.km)}/km)</div>`}
+  else html+=`<div class="warn">Die Gesamtwerte sind kleiner als die Strecke auf der Bahn. Trag Distanz und Ø Pace der ganzen Aktivität ein.</div>`}
+ else html+=`<div class="hint">Trag Gesamtdistanz und Ø Pace aus Strava ein, dann siehst du hier Ein- und Auslaufen.</div>`;
+ box.innerHTML=html;return{trk:{km:Math.round(tk*100)/100,sec:Math.round(t.s)},wu}}
+['lkm','lmin','lsec'].forEach(i=>$(i).addEventListener('input',trkSplit));
+document.addEventListener('click',ev=>{if(ev.target.closest('#ldlg [data-mode]'))setTimeout(trkSplit,0)});
 $('feelr').addEventListener('click',ev=>{const b=ev.target.closest('[data-feel]');if(b)setFeel(+b.dataset.feel)});
 $('lform').addEventListener('submit',ev=>{ev.preventDefault();const km=parseFloat($('lkm').value.replace(',','.'));if(!(km>0)){$('lkm').focus();return}
  const before=pend||got();pend=null;pendUndo=null;const sec=totalSec();
  const tv=parseFloat($('ltemp').value.replace(',','.').replace('−','-'));const old=LOG(logId);
  const ent={v:1,t:Date.now(),km:Math.round(km*100)/100,sec:sec||0,feel:feel||0,note:$('lnote').value.trim().slice(0,140),at:stImp&&stImp.logId===logId?stImp.at:(old&&old.at?old.at:logAt),temp:isFinite(tv)?Math.round(tv*10)/10:null};
  if(stImp&&stImp.logId===logId){ent.sid=stImp.id;if(stImp.elev!=null)ent.elev=stImp.elev;if(stImp.hr!=null)ent.hr=stImp.hr}else if(old&&old.sid){ent.sid=old.sid;if(old.elev!=null)ent.elev=old.elev;if(old.hr!=null)ent.hr=old.hr}stImp=null;
+ {const ts=trkSplit();if(ts){ent.trk=ts.trk;if(ts.wu)ent.wu=ts.wu}}
  if(ent.temp==null){const pp=old&&old.lat!=null?old:lastPos;if(pp){ent.lat=pp.lat;ent.lon=pp.lon}}
  state.done['log:'+logId]=ent;wxFor=null;setTimeout(backfill,500);
  $('ldlg').close();save();render();celebrate(before)});
@@ -2027,6 +2137,7 @@ function repHTML(n){const w=wkData(n),p=n>1?wkData(n-1):null;
  const barH=bars.map(x=>`<div class="rb${x.n===n?' on':''}"><div class="rbp" style="height:${x.plan/mx*100}%"></div><div class="rba" style="height:${x.km/mx*100}%"></div><span>W${x.n}</span></div>`).join('');
  // gut / nicht so gut
  const good=[],bad=[],tips=[];const ratio=w.plan?w.km/w.plan:0;const best=prevs.length&&w.km>Math.max(...prevs.map(x=>x.km));
+ {const sd=[0,1,2,3,4,5,6].map(i=>add(w.m,i)).filter(s=>sickEp(s)).length;if(sd){bad.push(sd===1?'Ein Tag krank. Die Einheiten dort zählen nicht als verpasst.':sd+' Tage krank. Die Einheiten dort zählen nicht als verpasst.');tips.push('Nach dem Kranksein lieber eine Woche zu vorsichtig als zu schnell zurück. Die App hat die ersten Tage danach schon gekürzt.')}}
  if(w.req.length&&w.dn===w.req.length)good.push(`Alle ${w.req.length} Einheiten geschafft. Genau so wird man fit.`);
  else if(pct>=75)good.push(`${w.dn} von ${w.req.length} Einheiten geschafft.`);
  if(w.lgKm)good.push(`Langer Lauf über ${fkm(w.lgKm)} km erledigt. Das ist die wichtigste Einheit der Woche.`);

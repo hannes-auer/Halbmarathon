@@ -1615,8 +1615,8 @@ function sickDays(x){return Math.round((pd(x.to||today)-pd(x.from))/864e5)+1}
 function rampLen(x){const d=sickDays(x);return x.mode==='light'?Math.min(3,Math.max(1,Math.ceil(d/2))):Math.min(7,Math.max(2,d))}
 function rampOf(s){for(const x of sickEps()){if(!x.to||x.noramp)continue;const d=Math.round((pd(s)-pd(x.to))/864e5),n=rampLen(x);if(d>=1&&d<=n)return{k:d,n,x}}return null}
 function applySick(){for(const e of ITEMS){e.sick=false;e.ramp=null;if(e.type!=='club')e.hint=e.bhint;if(['rest','race','ski'].includes(e.type))continue;
-  if(isDone(e))continue;const ep=sickEp(e.date);
-  if(ep){e.sick=ep.mode||'rest';if(e.type==='club'){e.track=null;e.km=e.bkm;e.text=e.btext}continue}
+  const ep=sickEp(e.date);
+  if(ep){if(isDone(e))continue;e.sick=ep.mode||'rest';if(e.type==='club'){e.track=null;e.km=e.bkm;e.text=e.btext}continue}
   const r=rampOf(e.date);if(!r)continue;e.ramp=r;const f=Math.min(.85,.5+.35*(r.k-1)/Math.max(1,r.n-1));
   if(['run','long','club','opt'].includes(e.type)){const km=Math.max(3,Math.round(e.bkm*f));e.km=km;e.text=km+' km ganz locker';e.track=null;
    e.hint=`Wiedereinstieg nach dem Kranksein, Tag ${r.k} von ${r.n}: nur locker, kein Tempo, keine Steigerungen. Fühlt es sich schlecht an, brich ab und mach morgen weiter.`}

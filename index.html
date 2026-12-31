@@ -1417,7 +1417,7 @@ const W=[
 [['7 km locker + 6 Steigerungen',7],['Club oder 6 km locker',7],null,['14 km locker',14]],
 [['7 km locker + 6 Steigerungen',7],['Club oder 6 km locker',7],null,null],
 [null,null,null,['11 km locker',11]],
-[['7 km locker + 6×10 s Bergsprints',7],CLUB,['5 km locker',5],['14 km locker',14]],
+[['7 km locker + 6×10 s Bergsprints',7],CLUB,['5 km locker',5],['12 km locker',12]],
 [['7 km locker + 6 Steigerungen',7],CLUB,['5 km locker',5],['15 km locker',15]],
 [['8 km locker + 8×10 s Bergsprints',8],CLUB,['6 km locker',6],['16 km locker',16]],
 [['6 km locker + 4 Steigerungen',6],CLUBL,null,['12 km locker',12]],
@@ -1448,12 +1448,13 @@ const EV={};const ITEMS=[];
 const put=(date,type,text,km,hint,wk)=>{const id=date+'-'+type+'-'+((EV[date]||[]).length);const e={id,date,type,text,km:km||0,hint:hint||'',wk};(EV[date]=EV[date]||[]).push(e);ITEMS.push(e)};
 W.forEach((w,i)=>{const n=i+1,m=add(START,i*7),d=k=>add(m,k);const[di,mi,fr,so]=w;const lite=LIGHT.includes(n);
  const lowUni=d(0)>'2027-02-12'?'':' · McFit nach der Uni';
- if(n===7){for(let k=0;k<4;k++)put(d(k),'ski','Skiurlaub – zählt als Training','','',n);put(d(4),'run','5 km locker',5,'Sanfter Wiedereinstieg nach dem Ski',n);put(d(5),'rest','Ruhetag','','',n);put(d(6),'long',so[0],so[1],'',n);return}
+ if(n===7){for(let k=0;k<6;k++)put(d(k),'ski','Skiurlaub – zählt als Training','','',n);put(d(6),'run','6 km locker',6,'Sanfter Wiedereinstieg nach dem Skiurlaub: ganz ruhig, kein Tempo',n);return}
+ if(n===15){put(d(0),'gym','Push','','Oberkörper',n);put(d(1),'run',di[0],di[1],'Locker = 6:30–7:00/km, ganze Sätze sprechen',n);put(d(1),'gym','Pull','','Nach dem Lauf',n);for(let k=2;k<7;k++)put(d(k),'ski','Skiurlaub – zählt als Training','','',n);return}
  put(d(0),'gym',n===22?'Push, locker':'Push','',n===22?'Nur leicht, nichts Neues':'Oberkörper'+lowUni,n);
  put(d(1),'run',di[0],di[1],'Locker = 6:30–7:00/km, ganze Sätze sprechen',n);
  put(d(1),'gym',n===22?'Pull, locker':'Pull','',n===22?'Nur leicht':'Nach dem Lauf'+lowUni,n);
  put(d(2),'club',mi[0],mi[1],lite?'Leichte Woche: bewusst ruhig':'Deine Tempoeinheit der Woche. Ab und zu stattdessen Bahn 4–5×1000 m',n);
- if(n===6){put(d(3),'long','12 km locker (vorgezogener langer Lauf)',12,'Vor dem Skiurlaub',n);for(let k=4;k<7;k++)put(d(k),'ski','Skiurlaub – zählt als Training','','',n);return}
+ if(n===6){put(d(3),'long','12 km locker (vorgezogener langer Lauf)',12,'Vor dem Skiurlaub',n);put(d(4),'rest','Neujahr · Ruhetag vor dem Skiurlaub','','',n);for(let k=5;k<7;k++)put(d(k),'ski','Skiurlaub – zählt als Training','','',n);return}
  if(n===22){put(d(4),'run','3–4 km locker + 3 Steigerungen',4,'Kurz vor dem Rennen nur auflockern',n);put(d(5),'rest','Ruhetag, Startunterlagen und Sachen packen','','',n);put(d(6),'race','Heidelberger Halbmarathon, 21,1 km',21.1,'Erste 5 km bewusst ruhig, bergauf Tempo raus, ab km 15 darfst du zulegen',n);return}
  put(d(3),'gym',n===21?'Beine, leicht':'Beine','',n===21?'Leicht: weniger Sätze, keine Sprünge.':PLYO.includes(n)?'Plyo-Woche: mit Sprungblock, ca. 70 min.':LEGS,n);
  
@@ -1462,8 +1463,8 @@ W.forEach((w,i)=>{const n=i+1,m=add(START,i*7),d=k=>add(m,k);const[di,mi,fr,so]=
  put(d(6),'long',so[0],so[1],(n===18?'Ostersonntag · ':'')+'Locker, Wasser mitnehmen'+(n>=12?', Gel testen':''),n);
 });
 // ---------- v16: exams + short variants ----------
-const EXDEF={alf:{v:1,t:0,title:'Angewandte Luftfahrtsysteme',date:'2027-02-19',time:'09:00'}};
-function exams(){const m={...EXDEF};for(const k in state.done)if(k.startsWith('ex:'))m[k.slice(3)]=state.done[k];
+const EXDEF={kse:{v:1,t:0,title:'Kleinsatellitenentwurf',date:'2027-02-05',time:'09:45'},ia:{v:1,t:0,title:'Industrielle Aerodynamik',date:'2027-02-11',time:'08:30'},alf:{v:1,t:0,title:'Angewandte Luftfahrtsysteme',date:'2027-02-19',time:'09:00'},si2:{v:1,t:0,title:'Satelliteninstrumente II',date:'2027-02-22',time:'11:00'},cra:{v:1,t:0,title:'Chemische Raumfahrtantriebe I',date:'2027-02-24',time:'11:00'},esw:{v:1,t:0,title:'Experimentelle Simulation des Wiedereintritts (mündlich)',date:'2027-03-22',time:'09:30'},awr:{v:1,t:0,title:'Airworthiness requirements and load assumptions',date:'2027-04-08',time:'09:00'}};
+function exams(){const m={...EXDEF};const own=[];for(const k in state.done)if(k.startsWith('ex:')){m[k.slice(3)]=state.done[k];const x=state.done[k];if(x&&x.v&&x.date&&!(k.slice(3) in EXDEF))own.push(x.date)}for(const k in EXDEF)if(own.includes(EXDEF[k].date)&&!state.done['ex:'+k])delete m[k];
  return Object.entries(m).filter(([k,x])=>x&&x.v&&x.date).map(([k,x])=>({k,...x})).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1)}
 function shortOf(e){if(!checkable(e)||e.type==='opt'||e.type==='race')return null;
  if(e.type==='run')return{text:'30 min locker',km:Math.min(e.km,5)};
@@ -1725,7 +1726,7 @@ function head(){const c=calc();const dl=Math.round((pd(RACE)-pd(today))/864e5);
  $('stats').innerHTML=`<span><b>${fkm(c.km)}<small> km</small></b>gelaufen</span><span><b>${c.longest?fkm(c.longest)+'<small> km</small>':'–'}</b>längster Lauf</span><span><b>${wn}<small> / 22</small></b>Woche</span>`+(c.opt?`<span><b>${c.opt}</b>Bonusläufe</span>`:'')}
 function mark(e){const c=T[e.type][1];if(!checkable(e))return`<span class="mk info" style="--c:${c}"></span>`;
  const cls=isDone(e)?'done':(e.date<today&&e.type!=='opt'?'miss':'');return`<span class="mk ${cls}" style="--c:${c}"></span>`}
-const isOff=s=>s>=START&&s<=RACE&&!sickEp(s)&&!(EV[s]||[]).some(e=>checkable(e));
+const isOff=s=>s>=START&&s<=RACE&&!sickEp(s)&&!(EV[s]||[]).some(e=>checkable(e)||e.type==='ski');
 const offDone=s=>!!(state.done['off:'+s]&&state.done['off:'+s].v);
 function cal(){const[y,m]=month.split('-').map(Number);$('mname').textContent=MON[m-1]+' '+y;
  const first=new Date(y,m-1,1),off=(first.getDay()+6)%7,len=new Date(y,m,0).getDate();let h='';
@@ -1815,7 +1816,7 @@ function bubUpd(){const ch=document.querySelector('#diary .chart');if(!ch){diary
 const PHS=[['Grundlage',1,5,'#e2a597'],['Ski',6,7,'#7bb8ea'],['Aufbau',8,11,'#d9774f'],['Spezifisch',12,19,'#b23a26'],['Taper',20,22,'#d9a21b']];
 const PHC=n=>PHS.find(x=>n>=x[1]&&n<=x[2])[3];
 let bubW=0;
-function intens(n){const its=ITEMS.filter(e=>e.wk===n);if(n===6||n===7)return['lo','niedrig','Skiurlaub'];if(LIGHT.includes(n))return['lo','niedrig','leichte Woche'];
+function intens(n){const its=ITEMS.filter(e=>e.wk===n);if(n===6||n===7||n===15)return['lo','niedrig','Skiurlaub'];if(LIGHT.includes(n))return['lo','niedrig','leichte Woche'];
  let s=0,why=[];const lg=its.find(e=>e.type==='long');if(its.some(e=>e.type==='club'))s++;if(lg&&lg.km>=15){s++;why.push('langer Lauf '+lg.km+' km')}if(lg&&/HM-Tempo|Generalprobe/.test(lg.text)){s++;why.push('HM-Tempo')}
  if(PLYO.includes(n)){s++;why.push('Plyo-Woche')}if(its.some(e=>/Bergsprints/.test(e.text))){s+=.5;why.push('Bergsprints')}
  return s>=3?['hi','hoch',why.join(', ')]:['mid','mittel',why.join(', ')||'Club + lockere Läufe']}
